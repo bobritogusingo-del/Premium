@@ -25,4 +25,4 @@ jobs:
         run: |
           set -euo pipefail
           echo "Purging: ${PURGE_URL}"
-          curl --fail-with-body --silent --show-error --retry 3 --retry-all-errors --retry-delay 2 "${PURGE_URL}"
+          curl --request POST --fail-with-body --silent --show-error --retry 3 --retry-all-errors --retry-delay 2 "${PURGE_URL}"
