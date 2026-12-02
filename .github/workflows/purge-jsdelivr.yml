@@ -1,0 +1,28 @@
+name: Purge jsDelivr cache
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - Sub
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: purge-jsdelivr-sub
+  cancel-in-progress: false
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Purge jsDelivr cache for Premium subscription
+        env:
+          PURGE_URL: https://purge.jsdelivr.net/gh/bobritogusingo-del/Premium@main/Sub
+        run: |
+          set -euo pipefail
+          echo "Purging: ${PURGE_URL}"
+          curl --fail-with-body --silent --show-error --retry 3 --retry-all-errors --retry-delay 2 "${PURGE_URL}"
