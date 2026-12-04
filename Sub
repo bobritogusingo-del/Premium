@@ -1751,351 +1751,10 @@
   },
   {
     "dns": {
-      "hosts": {
-        "dns.quad9.net": [
-          "9.9.9.9",
-          "149.112.112.112"
-        ],
-        "dns.cloudflare.com": [
-          "1.1.1.1",
-          "1.0.0.1"
-        ],
-        "common.dot.dns.yandex.net": [
-          "77.88.8.8",
-          "77.88.8.1"
-        ],
-        "unfiltered.adguard-dns.com": [
-          "94.140.14.140",
-          "94.140.14.141"
-        ]
-      },
       "servers": [
-        {
-          "address": "https://dns.cloudflare.com/dns-query",
-          "timeoutMs": 5000,
-          "queryStrategy": "UseIPv4"
-        },
-        {
-          "address": "https://dns.quad9.net/dns-query",
-          "timeoutMs": 5000,
-          "queryStrategy": "UseIPv4"
-        },
-        {
-          "address": "https://unfiltered.adguard-dns.com/dns-query",
-          "timeoutMs": 5000,
-          "queryStrategy": "UseIPv4"
-        },
-        {
-          "address": "https://common.dot.dns.yandex.net/dns-query",
-          "domains": [
-            "regexp:.*\\.ru$",
-            "regexp:.*\\.su$",
-            "regexp:.*\\.by$",
-            "regexp:.*\\.xn--p1ai$",
-            "domain:max.ru",
-            "domain:aif.ru",
-            "domain:aeroflot.ru",
-            "domain:avito.ru",
-            "domain:burgerkingrus.ru",
-            "domain:dellin.ru",
-            "domain:drive2.ru",
-            "domain:flypobeda.ru",
-            "domain:forbes.ru",
-            "domain:gazeta.ru",
-            "domain:gazprombank.ru",
-            "domain:gismeteo.ru",
-            "domain:hh.ru",
-            "domain:kontur.ru",
-            "domain:kontur.host",
-            "domain:kp.ru",
-            "domain:kuper.ru",
-            "domain:lenta.ru",
-            "domain:megamarket.ru",
-            "domain:megamarket.tech",
-            "domain:moex.com",
-            "domain:motivtelecom.ru",
-            "domain:ozonusercontent.com",
-            "domain:ozonapis.com",
-            "domain:pervye.ru",
-            "domain:psbank.ru",
-            "domain:rambler.ru",
-            "domain:rambler-co.ru",
-            "domain:rbc.ru",
-            "domain:reg.ru",
-            "domain:rg.ru",
-            "domain:ria.ru",
-            "domain:ruwiki.ru",
-            "domain:rustore.ru",
-            "domain:sirena-travel.ru",
-            "domain:sravni.ru",
-            "domain:t-j.ru",
-            "domain:tank-online.com",
-            "domain:taximaxim.ru",
-            "domain:tbank-online.com",
-            "domain:tildaapi.com",
-            "domain:tns-counter.ru",
-            "domain:tutu.ru",
-            "domain:vkvideo.ru",
-            "domain:ya.ru",
-            "domain:yastatic.net",
-            "domain:yandexcloud.net",
-            "domain:go.yandex",
-            "domain:ru.ruwiki.ru",
-            "domain:xn--90acagbhgpca7c8c7f.xn--p1ai",
-            "domain:xn--80ajghhoc2aj1c8b.xn--p1ai",
-            "domain:xn--90aivcdt6dxbc.xn--p1ai",
-            "domain:xn--b1aew.xn--p1ai",
-            "domain:api.oneme.ru",
-            "domain:fd.oneme.ru",
-            "domain:i.oneme.ru",
-            "domain:miniapps.max.ru",
-            "domain:sdk-api.apptracer.ru",
-            "domain:st.max.ru",
-            "domain:tracker-api.vk-analytics.ru",
-            "domain:whitei.net",
-            "domain:wbbasket.ru",
-            "domain:wbstatic.net",
-            "domain:wbcontent.net",
-            "domain:wbx-content.ru",
-            "domain:paywb.com",
-            "domain:2gis.io",
-            "domain:avito.st",
-            "domain:yastat.net",
-            "domain:naydex.net",
-            "domain:vk-cdn.net",
-            "domain:vk-cdn.me",
-            "domain:userapi.com",
-            "domain:vkuservideo.net",
-            "domain:vkuservideo.ru",
-            "domain:vkuseraudio.net",
-            "domain:vkuser.net",
-            "domain:mycdn.me",
-            "domain:imgsmail.ru",
-            "domain:mail.rambler.ru",
-            "domain:more.tv",
-            "domain:mos.ru",
-            "domain:www.gismeteo.ru",
-            "domain:st-ok-pts.cdn-vk.ru",
-            "domain:st-ok.cdn-vk.ru",
-            "domain:ozon.by",
-            "domain:ozon.com",
-            "domain:ozon.com.by",
-            "domain:ozon.com.kz",
-            "domain:ozon.kz",
-            "domain:ozon.tm",
-            "domain:ozonru.me",
-            "domain:geobasket.ru",
-            "domain:rwb.ru",
-            "domain:wb-basket.ru",
-            "domain:wbpay.ru",
-            "domain:wibes.ru",
-            "domain:stbid.ru",
-            "domain:1c-bitrix.ru",
-            "domain:1c.ru",
-            "domain:1cfresh.com",
-            "domain:1cloud.ru",
-            "domain:1internet.tv",
-            "domain:300.ya.ru",
-            "domain:47news.ru",
-            "domain:4meeting.me",
-            "domain:5ka.ru",
-            "domain:5post.market",
-            "domain:8ofpsm7zqu.a.trbcdn.net",
-            "domain:a.auth-nsdi.ru",
-            "domain:a.res-nsdi.ru",
-            "domain:abr.ru",
-            "domain:aclub.ru",
-            "domain:adriver.ru",
-            "domain:gov.ru",
-            "domain:alformacap.com",
-            "domain:alformacapital.com",
-            "domain:auth-nsdi.ru",
-            "domain:auto.ru",
-            "domain:av.ru",
-            "domain:b.auth-nsdi.ru",
-            "domain:b.res-nsdi.ru",
-            "domain:baltbank.ru",
-            "domain:banka-ui.dev",
-            "domain:banki.ru",
-            "domain:bankline.ru",
-            "domain:flocktory.com",
-            "domain:beta-bank.com",
-            "domain:bitrix24.ru",
-            "domain:boosty.to",
-            "domain:bronevik.com",
-            "domain:cdn-tinkoff.ru",
-            "domain:oversecure.org",
-            "domain:uxfeedback.ru",
-            "domain:serverstats.ru",
-            "domain:cdnsix.vk-com.ru",
-            "domain:speedstream.ru",
-            "domain:chizhik.club",
-            "domain:citydrive.ru",
-            "domain:clstorage.net",
-            "domain:yadro.ru",
-            "domain:credistory.ru",
-            "domain:csat.ru",
-            "domain:cscampus.ru",
-            "domain:d5de4k0ri8jba7ucdbt6.apigw.yandexcloud.net",
-            "domain:dbo-dengi.online",
-            "domain:dixy.ru",
-            "domain:dnevnik.ru",
-            "domain:dns-shop.ru",
-            "domain:dodopizza.ru",
-            "domain:dom.ru",
-            "domain:domclick.ru",
-            "domain:donationalerts.com",
-            "domain:drweb.ru",
-            "domain:e5.ru",
-            "domain:edadeal.io",
-            "domain:edadeal.ru",
-            "domain:targetads.io",
-            "domain:fastvps.ru",
-            "domain:fb-cdn.premier.one",
-            "domain:finuslugi.ru",
-            "domain:fivepost.ru",
-            "domain:fix-price.com",
-            "domain:gazprombank.tech",
-            "domain:gazprompay.ru",
-            "domain:get4click.ru",
-            "domain:gorodpay.ru",
-            "domain:gpb.ru",
-            "domain:gpbmobile.ru",
-            "domain:gpmdi.ru",
-            "domain:idx5.ru",
-            "domain:investalfabank.com",
-            "domain:iz.ru",
-            "domain:jivo.ru",
-            "domain:jivochat.com",
-            "domain:jivosite.com",
-            "domain:jsons.injector.3ebra.net",
-            "domain:jua5fcnytm.a.trbcdn.net",
-            "domain:jx5.ru",
-            "domain:kaspersky.com",
-            "domain:kaspersky.ru",
-            "domain:kazanexpress.ru",
-            "domain:kommersant.ru",
-            "domain:krasyar.ru",
-            "domain:krd.ru",
-            "domain:lenta.com",
-            "domain:lmru.tech",
-            "domain:magnit-ru.injector.3ebra.net",
-            "domain:magnit.ru",
-            "domain:tinkoff.ru",
-            "domain:memealerts.com",
-            "domain:mirpayonline.ru",
-            "domain:miya-news.online",
-            "domain:mm.ru",
-            "domain:mnogolososya.ru",
-            "domain:myapelsin.ru",
-            "domain:mymts.ru",
-            "domain:netmonet.co",
-            "domain:okko.sport",
-            "domain:okko.tv",
-            "domain:okolo.app",
-            "domain:oneme.ru",
-            "domain:perekrestok.ru",
-            "domain:rutubelist.ru",
-            "domain:pochta.ru",
-            "domain:psblog.ru",
-            "domain:adhigh.net",
-            "domain:qms.ru",
-            "domain:skcrtxr.com",
-            "domain:receive-sentry.lmru.tech",
-            "domain:res-nsdi.ru",
-            "domain:rostelecom.ru",
-            "domain:rshb.ru",
-            "domain:rt.ru",
-            "domain:rtbcdn.ru",
-            "domain:russiacalling.com",
-            "domain:rzd-bonus.ru",
-            "domain:sbermarket.ru",
-            "domain:sbermegamarket.ru",
-            "domain:sbermobile.ru",
-            "domain:sbpgpb.ru",
-            "domain:servicepipe.ru",
-            "domain:sistema-capital.com",
-            "domain:spvb.ru",
-            "domain:statad.ru",
-            "domain:stats.vk-portal.net",
-            "domain:svoy.academy",
-            "domain:tamtam.chat",
-            "domain:taxsee.com",
-            "domain:timeweb.cloud",
-            "domain:timeweb.com",
-            "domain:tips.tips",
-            "domain:tnt-online.ru",
-            "domain:tochka-tech.com",
-            "domain:tochka.com",
-            "domain:topdelivery.ru",
-            "domain:trbcdn.net",
-            "domain:tsx.x5static.net",
-            "domain:tu-tu.ru",
-            "domain:usedesk.ru",
-            "domain:vgtrk.ru",
-            "domain:victoria-group.ru",
-            "domain:volnamobile.ru",
-            "domain:wcm.weborama-tech.ru",
-            "domain:web-static.mindbox.ru",
-            "domain:whoosh.bike",
-            "domain:cbonds.ru",
-            "domain:wink.ru",
-            "domain:ws-api.oneme.ru",
-            "domain:vulpine.email",
-            "domain:cikrf.ru",
-            "domain:magnit.com",
-            "domain:x5.tech",
-            "domain:yota.ru",
-            "domain:youla-web-static.mrgcdn.ru",
-            "domain:youla.io",
-            "domain:youla.ru",
-            "domain:zentotem.net",
-            "domain:xn----7sb7akeedqd.xn--p1ai",
-            "domain:xn--80aacoonefzg3am8b1fsb.xn--p1ai",
-            "domain:xn--90ab2c.xn--p1ai",
-            "domain:xn--90aifd0aza.site",
-            "max.ru",
-            "full:go.yandex",
-            "full:ru.ruwiki.ru",
-            "full:st-ok-pts.cdn-vk.ru",
-            "full:st-ok.cdn-vk.ru",
-            "regexp:^(.+\\.)?mail\\.ru$",
-            "regexp:^(.+\\.)?yandex\\.(aero|az|by|cloud|co\\.il|com(\\.am|\\.ge|\\.ru|\\.tr|\\.ua)?|de|ee|eu|fi|fr|jobs|kg|kz|lt|lv|md|net|org|pl|ru|st|sx|tj|tm|tr|ua|uz)$",
-            "regexp:^(.+\\.)?vk\\.(com|ru)$",
-            "regexp:^(.+\\.)?ok(cdn)?\\.ru$",
-            "regexp:^(.+\\.)?2gis\\.(ae|am|az|by|com(\\.cy)?|cz|ge|kg|kz|ru|tj|ua|uz)$",
-            "regexp:^(.+\\.)?vtb\\.ru$",
-            "regexp:^(.+\\.)?rzd\\.ru$",
-            "regexp:^(.+\\.)?gosuslugi\\.ru$",
-            "regexp:^(.+\\.)?ozon(e)?\\.ru$",
-            "regexp:^(.+\\.)?wb\\.ru$",
-            "regexp:^(.+\\.)?wildberries\\.ru$",
-            "regexp:^(.+\\.)?kinopoisk\\.ru$",
-            "regexp:^(.+\\.)?alfa.*\\.ru$",
-            "regexp:^(.+\\.)?t(2|ele2)\\.ru$",
-            "regexp:^(.+\\.)?lemanapro\\.ru$",
-            "regexp:^(.+\\.)?rutube\\.ru$",
-            "regexp:^(.+\\.)?mts.*\\.ru$",
-            "regexp:^(.+\\.)?dzen.*\\.ru$",
-            "regexp:^(.+\\.)?x5.*\\.ru$",
-            "regexp:^(.+\\.)?beeline\\.ru$",
-            "regexp:^(.+\\.)?megafon\\.ru$",
-            "regexp:^alfa(-?[a-z]+)?\\.(ru|com|biz|st)$",
-            "regexp:^api\\.(a\\.mts|avito|expf|max|mindbox)\\.ru$",
-            "regexp:^vtb(-?[a-z0-9]+)?\\.(ru|com|in|digital|site|bank\\.in|fut\\.ru|corp\\.ru|promo)$",
-            "regexp:^[0-9]+\\.mc\\.yandex\\.ru$",
-            "regexp:^[0-9]{2}\\.img\\.avito\\.st$",
-            "regexp:^sun[0-9]+(-[0-9]+)?\\.userapi\\.com$",
-            "regexp:^sso-app[0-9]+\\.vtb\\.ru$"
-          ],
-          "timeoutMs": 5000,
-          "serveStale": true,
-          "disableCache": false,
-          "skipFallback": false,
-          "queryStrategy": "UseIPv4",
-          "serveExpiredTTL": 43200,
-          "disableFallbackIfMatch": true
-        }
+        "https://8.8.8.8/dns-query",
+        "https://1.1.1.1/dns-query",
+        "https://9.9.9.9/dns-query"
       ],
       "queryStrategy": "UseIPv4"
     },
@@ -2107,6 +1766,30 @@
             "bittorrent"
           ],
           "outboundTag": "direct"
+        },
+        {
+          "port": "53",
+          "type": "field",
+          "network": "tcp,udp",
+          "outboundTag": "dns-out"
+        },
+        {
+          "ip": [
+            "8.8.8.8",
+            "8.8.4.4",
+            "1.1.1.1",
+            "1.0.0.1",
+            "9.9.9.9",
+            "149.112.112.112"
+          ],
+          "type": "field",
+          "balancerTag": "ru_entry"
+        },
+        {
+          "port": "443",
+          "type": "field",
+          "network": "udp",
+          "outboundTag": "block"
         },
         {
           "domain": [
@@ -2447,10 +2130,6 @@
         {
           "type": "field",
           "network": "tcp,udp",
-          "inboundTag": [
-            "socks",
-            "http"
-          ],
           "balancerTag": "ru_entry"
         }
       ],
@@ -2475,7 +2154,7 @@
         }
       ],
       "domainMatcher": "hybrid",
-      "domainStrategy": "IPIfNonMatch"
+      "domainStrategy": "AsIs"
     },
     "inbounds": [
       {
@@ -2525,7 +2204,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0028-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0028-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -2558,7 +2237,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0028-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0028-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -2591,7 +2270,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0028-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0028-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -2624,7 +2303,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0028-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0028-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -2657,7 +2336,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0028-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0028-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -2690,7 +2369,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0028-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0028-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -2719,7 +2398,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0028-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0028-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -2748,7 +2427,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0028-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0028-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -2777,7 +2456,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0028-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0028-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -2806,7 +2485,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0028-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0028-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -2835,7 +2514,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0028-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0028-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -2864,7 +2543,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0028-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0028-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -2884,9 +2563,100 @@
         }
       },
       {
+        "tag": "proxy-13",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "barryton.absolutegamehub.com",
+              "port": 443,
+              "users": [
+                {
+                  "id": "76b764f1-81c6-0028-9ad3-e0852d7133bf",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "tcpSettings": {},
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "barryton.absolutegamehub.com",
+            "publicKey": "LsZy-JL2YvJ6ItDX9zy8llgpf1AgJN4fA_fyF6wZnkw",
+            "fingerprint": "edge"
+          }
+        }
+      },
+      {
+        "tag": "proxy-14",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "kommy.absolutegamehub.com",
+              "port": 443,
+              "users": [
+                {
+                  "id": "76b764f1-81c6-0028-9ad3-e0852d7133bf",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "tcpSettings": {},
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "kommy.absolutegamehub.com",
+            "publicKey": "uY2fZYtrzFj1-riaWoLNJoEZG7D7dMWGmCZoQWjnXlQ",
+            "fingerprint": "edge"
+          }
+        }
+      },
+      {
+        "tag": "proxy-15",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "vagon.absolutegamehub.com",
+              "port": 443,
+              "users": [
+                {
+                  "id": "76b764f1-81c6-0028-9ad3-e0852d7133bf",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "tcpSettings": {},
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "vagon.absolutegamehub.com",
+            "publicKey": "9kfD5WfsZoo7CmtbReN9IqsQY12OX6Q7Exzfwo7pWmI",
+            "fingerprint": "edge"
+          }
+        }
+      },
+      {
         "tag": "direct",
         "protocol": "freedom",
         "settings": {}
+      },
+      {
+        "tag": "dns-out",
+        "protocol": "dns"
       },
       {
         "tag": "block",
@@ -2902,355 +2672,16 @@
       "enableConcurrency": true
     },
     "remarks": "🏳️🇨🇭 Швейцария",
-    "meta": {}
+    "meta": {
+      "serverDescription": "ð Ð¢Ð¾Ð»ÑÐºÐ¾ Ð¿ÑÐ¸ Ð±ÐµÐ»ÑÑ ÑÐ¿Ð¸ÑÐºÐ°Ñ ð"
+    }
   },
   {
     "dns": {
-      "hosts": {
-        "dns.quad9.net": [
-          "9.9.9.9",
-          "149.112.112.112"
-        ],
-        "dns.cloudflare.com": [
-          "1.1.1.1",
-          "1.0.0.1"
-        ],
-        "common.dot.dns.yandex.net": [
-          "77.88.8.8",
-          "77.88.8.1"
-        ],
-        "unfiltered.adguard-dns.com": [
-          "94.140.14.140",
-          "94.140.14.141"
-        ]
-      },
       "servers": [
-        {
-          "address": "https://dns.cloudflare.com/dns-query",
-          "timeoutMs": 5000,
-          "queryStrategy": "UseIPv4"
-        },
-        {
-          "address": "https://dns.quad9.net/dns-query",
-          "timeoutMs": 5000,
-          "queryStrategy": "UseIPv4"
-        },
-        {
-          "address": "https://unfiltered.adguard-dns.com/dns-query",
-          "timeoutMs": 5000,
-          "queryStrategy": "UseIPv4"
-        },
-        {
-          "address": "https://common.dot.dns.yandex.net/dns-query",
-          "domains": [
-            "regexp:.*\\.ru$",
-            "regexp:.*\\.su$",
-            "regexp:.*\\.by$",
-            "regexp:.*\\.xn--p1ai$",
-            "domain:max.ru",
-            "domain:aif.ru",
-            "domain:aeroflot.ru",
-            "domain:avito.ru",
-            "domain:burgerkingrus.ru",
-            "domain:dellin.ru",
-            "domain:drive2.ru",
-            "domain:flypobeda.ru",
-            "domain:forbes.ru",
-            "domain:gazeta.ru",
-            "domain:gazprombank.ru",
-            "domain:gismeteo.ru",
-            "domain:hh.ru",
-            "domain:kontur.ru",
-            "domain:kontur.host",
-            "domain:kp.ru",
-            "domain:kuper.ru",
-            "domain:lenta.ru",
-            "domain:megamarket.ru",
-            "domain:megamarket.tech",
-            "domain:moex.com",
-            "domain:motivtelecom.ru",
-            "domain:ozonusercontent.com",
-            "domain:ozonapis.com",
-            "domain:pervye.ru",
-            "domain:psbank.ru",
-            "domain:rambler.ru",
-            "domain:rambler-co.ru",
-            "domain:rbc.ru",
-            "domain:reg.ru",
-            "domain:rg.ru",
-            "domain:ria.ru",
-            "domain:ruwiki.ru",
-            "domain:rustore.ru",
-            "domain:sirena-travel.ru",
-            "domain:sravni.ru",
-            "domain:t-j.ru",
-            "domain:tank-online.com",
-            "domain:taximaxim.ru",
-            "domain:tbank-online.com",
-            "domain:tildaapi.com",
-            "domain:tns-counter.ru",
-            "domain:tutu.ru",
-            "domain:vkvideo.ru",
-            "domain:ya.ru",
-            "domain:yastatic.net",
-            "domain:yandexcloud.net",
-            "domain:go.yandex",
-            "domain:ru.ruwiki.ru",
-            "domain:xn--90acagbhgpca7c8c7f.xn--p1ai",
-            "domain:xn--80ajghhoc2aj1c8b.xn--p1ai",
-            "domain:xn--90aivcdt6dxbc.xn--p1ai",
-            "domain:xn--b1aew.xn--p1ai",
-            "domain:api.oneme.ru",
-            "domain:fd.oneme.ru",
-            "domain:i.oneme.ru",
-            "domain:miniapps.max.ru",
-            "domain:sdk-api.apptracer.ru",
-            "domain:st.max.ru",
-            "domain:tracker-api.vk-analytics.ru",
-            "domain:whitei.net",
-            "domain:wbbasket.ru",
-            "domain:wbstatic.net",
-            "domain:wbcontent.net",
-            "domain:wbx-content.ru",
-            "domain:paywb.com",
-            "domain:2gis.io",
-            "domain:avito.st",
-            "domain:yastat.net",
-            "domain:naydex.net",
-            "domain:vk-cdn.net",
-            "domain:vk-cdn.me",
-            "domain:userapi.com",
-            "domain:vkuservideo.net",
-            "domain:vkuservideo.ru",
-            "domain:vkuseraudio.net",
-            "domain:vkuser.net",
-            "domain:mycdn.me",
-            "domain:imgsmail.ru",
-            "domain:mail.rambler.ru",
-            "domain:more.tv",
-            "domain:mos.ru",
-            "domain:www.gismeteo.ru",
-            "domain:st-ok-pts.cdn-vk.ru",
-            "domain:st-ok.cdn-vk.ru",
-            "domain:ozon.by",
-            "domain:ozon.com",
-            "domain:ozon.com.by",
-            "domain:ozon.com.kz",
-            "domain:ozon.kz",
-            "domain:ozon.tm",
-            "domain:ozonru.me",
-            "domain:geobasket.ru",
-            "domain:rwb.ru",
-            "domain:wb-basket.ru",
-            "domain:wbpay.ru",
-            "domain:wibes.ru",
-            "domain:stbid.ru",
-            "domain:1c-bitrix.ru",
-            "domain:1c.ru",
-            "domain:1cfresh.com",
-            "domain:1cloud.ru",
-            "domain:1internet.tv",
-            "domain:300.ya.ru",
-            "domain:47news.ru",
-            "domain:4meeting.me",
-            "domain:5ka.ru",
-            "domain:5post.market",
-            "domain:8ofpsm7zqu.a.trbcdn.net",
-            "domain:a.auth-nsdi.ru",
-            "domain:a.res-nsdi.ru",
-            "domain:abr.ru",
-            "domain:aclub.ru",
-            "domain:adriver.ru",
-            "domain:gov.ru",
-            "domain:alformacap.com",
-            "domain:alformacapital.com",
-            "domain:auth-nsdi.ru",
-            "domain:auto.ru",
-            "domain:av.ru",
-            "domain:b.auth-nsdi.ru",
-            "domain:b.res-nsdi.ru",
-            "domain:baltbank.ru",
-            "domain:banka-ui.dev",
-            "domain:banki.ru",
-            "domain:bankline.ru",
-            "domain:flocktory.com",
-            "domain:beta-bank.com",
-            "domain:bitrix24.ru",
-            "domain:boosty.to",
-            "domain:bronevik.com",
-            "domain:cdn-tinkoff.ru",
-            "domain:oversecure.org",
-            "domain:uxfeedback.ru",
-            "domain:serverstats.ru",
-            "domain:cdnsix.vk-com.ru",
-            "domain:speedstream.ru",
-            "domain:chizhik.club",
-            "domain:citydrive.ru",
-            "domain:clstorage.net",
-            "domain:yadro.ru",
-            "domain:credistory.ru",
-            "domain:csat.ru",
-            "domain:cscampus.ru",
-            "domain:d5de4k0ri8jba7ucdbt6.apigw.yandexcloud.net",
-            "domain:dbo-dengi.online",
-            "domain:dixy.ru",
-            "domain:dnevnik.ru",
-            "domain:dns-shop.ru",
-            "domain:dodopizza.ru",
-            "domain:dom.ru",
-            "domain:domclick.ru",
-            "domain:donationalerts.com",
-            "domain:drweb.ru",
-            "domain:e5.ru",
-            "domain:edadeal.io",
-            "domain:edadeal.ru",
-            "domain:targetads.io",
-            "domain:fastvps.ru",
-            "domain:fb-cdn.premier.one",
-            "domain:finuslugi.ru",
-            "domain:fivepost.ru",
-            "domain:fix-price.com",
-            "domain:gazprombank.tech",
-            "domain:gazprompay.ru",
-            "domain:get4click.ru",
-            "domain:gorodpay.ru",
-            "domain:gpb.ru",
-            "domain:gpbmobile.ru",
-            "domain:gpmdi.ru",
-            "domain:idx5.ru",
-            "domain:investalfabank.com",
-            "domain:iz.ru",
-            "domain:jivo.ru",
-            "domain:jivochat.com",
-            "domain:jivosite.com",
-            "domain:jsons.injector.3ebra.net",
-            "domain:jua5fcnytm.a.trbcdn.net",
-            "domain:jx5.ru",
-            "domain:kaspersky.com",
-            "domain:kaspersky.ru",
-            "domain:kazanexpress.ru",
-            "domain:kommersant.ru",
-            "domain:krasyar.ru",
-            "domain:krd.ru",
-            "domain:lenta.com",
-            "domain:lmru.tech",
-            "domain:magnit-ru.injector.3ebra.net",
-            "domain:magnit.ru",
-            "domain:tinkoff.ru",
-            "domain:memealerts.com",
-            "domain:mirpayonline.ru",
-            "domain:miya-news.online",
-            "domain:mm.ru",
-            "domain:mnogolososya.ru",
-            "domain:myapelsin.ru",
-            "domain:mymts.ru",
-            "domain:netmonet.co",
-            "domain:okko.sport",
-            "domain:okko.tv",
-            "domain:okolo.app",
-            "domain:oneme.ru",
-            "domain:perekrestok.ru",
-            "domain:rutubelist.ru",
-            "domain:pochta.ru",
-            "domain:psblog.ru",
-            "domain:adhigh.net",
-            "domain:qms.ru",
-            "domain:skcrtxr.com",
-            "domain:receive-sentry.lmru.tech",
-            "domain:res-nsdi.ru",
-            "domain:rostelecom.ru",
-            "domain:rshb.ru",
-            "domain:rt.ru",
-            "domain:rtbcdn.ru",
-            "domain:russiacalling.com",
-            "domain:rzd-bonus.ru",
-            "domain:sbermarket.ru",
-            "domain:sbermegamarket.ru",
-            "domain:sbermobile.ru",
-            "domain:sbpgpb.ru",
-            "domain:servicepipe.ru",
-            "domain:sistema-capital.com",
-            "domain:spvb.ru",
-            "domain:statad.ru",
-            "domain:stats.vk-portal.net",
-            "domain:svoy.academy",
-            "domain:tamtam.chat",
-            "domain:taxsee.com",
-            "domain:timeweb.cloud",
-            "domain:timeweb.com",
-            "domain:tips.tips",
-            "domain:tnt-online.ru",
-            "domain:tochka-tech.com",
-            "domain:tochka.com",
-            "domain:topdelivery.ru",
-            "domain:trbcdn.net",
-            "domain:tsx.x5static.net",
-            "domain:tu-tu.ru",
-            "domain:usedesk.ru",
-            "domain:vgtrk.ru",
-            "domain:victoria-group.ru",
-            "domain:volnamobile.ru",
-            "domain:wcm.weborama-tech.ru",
-            "domain:web-static.mindbox.ru",
-            "domain:whoosh.bike",
-            "domain:cbonds.ru",
-            "domain:wink.ru",
-            "domain:ws-api.oneme.ru",
-            "domain:vulpine.email",
-            "domain:cikrf.ru",
-            "domain:magnit.com",
-            "domain:x5.tech",
-            "domain:yota.ru",
-            "domain:youla-web-static.mrgcdn.ru",
-            "domain:youla.io",
-            "domain:youla.ru",
-            "domain:zentotem.net",
-            "domain:xn----7sb7akeedqd.xn--p1ai",
-            "domain:xn--80aacoonefzg3am8b1fsb.xn--p1ai",
-            "domain:xn--90ab2c.xn--p1ai",
-            "domain:xn--90aifd0aza.site",
-            "max.ru",
-            "full:go.yandex",
-            "full:ru.ruwiki.ru",
-            "full:st-ok-pts.cdn-vk.ru",
-            "full:st-ok.cdn-vk.ru",
-            "regexp:^(.+\\.)?mail\\.ru$",
-            "regexp:^(.+\\.)?yandex\\.(aero|az|by|cloud|co\\.il|com(\\.am|\\.ge|\\.ru|\\.tr|\\.ua)?|de|ee|eu|fi|fr|jobs|kg|kz|lt|lv|md|net|org|pl|ru|st|sx|tj|tm|tr|ua|uz)$",
-            "regexp:^(.+\\.)?vk\\.(com|ru)$",
-            "regexp:^(.+\\.)?ok(cdn)?\\.ru$",
-            "regexp:^(.+\\.)?2gis\\.(ae|am|az|by|com(\\.cy)?|cz|ge|kg|kz|ru|tj|ua|uz)$",
-            "regexp:^(.+\\.)?vtb\\.ru$",
-            "regexp:^(.+\\.)?rzd\\.ru$",
-            "regexp:^(.+\\.)?gosuslugi\\.ru$",
-            "regexp:^(.+\\.)?ozon(e)?\\.ru$",
-            "regexp:^(.+\\.)?wb\\.ru$",
-            "regexp:^(.+\\.)?wildberries\\.ru$",
-            "regexp:^(.+\\.)?kinopoisk\\.ru$",
-            "regexp:^(.+\\.)?alfa.*\\.ru$",
-            "regexp:^(.+\\.)?t(2|ele2)\\.ru$",
-            "regexp:^(.+\\.)?lemanapro\\.ru$",
-            "regexp:^(.+\\.)?rutube\\.ru$",
-            "regexp:^(.+\\.)?mts.*\\.ru$",
-            "regexp:^(.+\\.)?dzen.*\\.ru$",
-            "regexp:^(.+\\.)?x5.*\\.ru$",
-            "regexp:^(.+\\.)?beeline\\.ru$",
-            "regexp:^(.+\\.)?megafon\\.ru$",
-            "regexp:^alfa(-?[a-z]+)?\\.(ru|com|biz|st)$",
-            "regexp:^api\\.(a\\.mts|avito|expf|max|mindbox)\\.ru$",
-            "regexp:^vtb(-?[a-z0-9]+)?\\.(ru|com|in|digital|site|bank\\.in|fut\\.ru|corp\\.ru|promo)$",
-            "regexp:^[0-9]+\\.mc\\.yandex\\.ru$",
-            "regexp:^[0-9]{2}\\.img\\.avito\\.st$",
-            "regexp:^sun[0-9]+(-[0-9]+)?\\.userapi\\.com$",
-            "regexp:^sso-app[0-9]+\\.vtb\\.ru$"
-          ],
-          "timeoutMs": 5000,
-          "serveStale": true,
-          "disableCache": false,
-          "skipFallback": false,
-          "queryStrategy": "UseIPv4",
-          "serveExpiredTTL": 43200,
-          "disableFallbackIfMatch": true
-        }
+        "https://8.8.8.8/dns-query",
+        "https://1.1.1.1/dns-query",
+        "https://9.9.9.9/dns-query"
       ],
       "queryStrategy": "UseIPv4"
     },
@@ -3262,6 +2693,30 @@
             "bittorrent"
           ],
           "outboundTag": "direct"
+        },
+        {
+          "port": "53",
+          "type": "field",
+          "network": "tcp,udp",
+          "outboundTag": "dns-out"
+        },
+        {
+          "ip": [
+            "8.8.8.8",
+            "8.8.4.4",
+            "1.1.1.1",
+            "1.0.0.1",
+            "9.9.9.9",
+            "149.112.112.112"
+          ],
+          "type": "field",
+          "balancerTag": "ru_entry"
+        },
+        {
+          "port": "443",
+          "type": "field",
+          "network": "udp",
+          "outboundTag": "block"
         },
         {
           "domain": [
@@ -3602,10 +3057,6 @@
         {
           "type": "field",
           "network": "tcp,udp",
-          "inboundTag": [
-            "socks",
-            "http"
-          ],
           "balancerTag": "ru_entry"
         }
       ],
@@ -3630,7 +3081,7 @@
         }
       ],
       "domainMatcher": "hybrid",
-      "domainStrategy": "IPIfNonMatch"
+      "domainStrategy": "AsIs"
     },
     "inbounds": [
       {
@@ -3676,29 +3127,25 @@
         "settings": {
           "vnext": [
             {
-              "address": "seyhp.ispcamel.com",
+              "address": "bark.absolutegamehub.com",
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0014-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0014-9ad3-e0852d7133bf",
                   "encryption": "none",
-                  "flow": ""
+                  "flow": "xtls-rprx-vision"
                 }
               ]
             }
           ]
         },
         "streamSettings": {
-          "network": "grpc",
-          "grpcSettings": {
-            "serviceName": "seyhp.ispcamel.com",
-            "authority": "",
-            "mode": false
-          },
+          "network": "tcp",
+          "tcpSettings": {},
           "security": "reality",
           "realitySettings": {
-            "serverName": "seyhp.ispcamel.com",
-            "publicKey": "hAg9dxmle8bZsPYo0h5kGlpSp2Rrcj5NiSia1STzsBA",
+            "serverName": "bark.absolutegamehub.com",
+            "publicKey": "lJRJDUA2se2n5cxNg7Nt7DROt-_FTtVzNrQThLFMi3o",
             "fingerprint": "edge"
           }
         }
@@ -3713,7 +3160,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0014-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0014-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -3746,7 +3193,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0014-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0014-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -3779,7 +3226,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0014-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0014-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -3812,7 +3259,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0014-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0014-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -3845,7 +3292,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0014-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0014-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -3874,7 +3321,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0014-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0014-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -3903,7 +3350,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0014-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0014-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -3932,7 +3379,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0014-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0014-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -3961,7 +3408,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0014-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0014-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -3990,7 +3437,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0014-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0014-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -4019,7 +3466,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0014-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0014-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -4039,9 +3486,100 @@
         }
       },
       {
+        "tag": "proxy-13",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "barryton.absolutegamehub.com",
+              "port": 443,
+              "users": [
+                {
+                  "id": "76b764f1-81c6-0014-9ad3-e0852d7133bf",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "tcpSettings": {},
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "barryton.absolutegamehub.com",
+            "publicKey": "LsZy-JL2YvJ6ItDX9zy8llgpf1AgJN4fA_fyF6wZnkw",
+            "fingerprint": "edge"
+          }
+        }
+      },
+      {
+        "tag": "proxy-14",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "kommy.absolutegamehub.com",
+              "port": 443,
+              "users": [
+                {
+                  "id": "76b764f1-81c6-0014-9ad3-e0852d7133bf",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "tcpSettings": {},
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "kommy.absolutegamehub.com",
+            "publicKey": "uY2fZYtrzFj1-riaWoLNJoEZG7D7dMWGmCZoQWjnXlQ",
+            "fingerprint": "edge"
+          }
+        }
+      },
+      {
+        "tag": "proxy-15",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "vagon.absolutegamehub.com",
+              "port": 443,
+              "users": [
+                {
+                  "id": "76b764f1-81c6-0014-9ad3-e0852d7133bf",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "tcpSettings": {},
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "vagon.absolutegamehub.com",
+            "publicKey": "9kfD5WfsZoo7CmtbReN9IqsQY12OX6Q7Exzfwo7pWmI",
+            "fingerprint": "edge"
+          }
+        }
+      },
+      {
         "tag": "direct",
         "protocol": "freedom",
         "settings": {}
+      },
+      {
+        "tag": "dns-out",
+        "protocol": "dns"
       },
       {
         "tag": "block",
@@ -4057,7 +3595,9 @@
       "enableConcurrency": true
     },
     "remarks": "🏳️🇩🇪 Германия",
-    "meta": {}
+    "meta": {
+      "serverDescription": "ð Ð¢Ð¾Ð»ÑÐºÐ¾ Ð¿ÑÐ¸ Ð±ÐµÐ»ÑÑ ÑÐ¿Ð¸ÑÐºÐ°Ñ ð"
+    }
   },
   {
     "dns": {
@@ -10693,351 +10233,10 @@
   },
   {
     "dns": {
-      "hosts": {
-        "dns.quad9.net": [
-          "9.9.9.9",
-          "149.112.112.112"
-        ],
-        "dns.cloudflare.com": [
-          "1.1.1.1",
-          "1.0.0.1"
-        ],
-        "common.dot.dns.yandex.net": [
-          "77.88.8.8",
-          "77.88.8.1"
-        ],
-        "unfiltered.adguard-dns.com": [
-          "94.140.14.140",
-          "94.140.14.141"
-        ]
-      },
       "servers": [
-        {
-          "address": "https://dns.cloudflare.com/dns-query",
-          "timeoutMs": 5000,
-          "queryStrategy": "UseIPv4"
-        },
-        {
-          "address": "https://dns.quad9.net/dns-query",
-          "timeoutMs": 5000,
-          "queryStrategy": "UseIPv4"
-        },
-        {
-          "address": "https://unfiltered.adguard-dns.com/dns-query",
-          "timeoutMs": 5000,
-          "queryStrategy": "UseIPv4"
-        },
-        {
-          "address": "https://common.dot.dns.yandex.net/dns-query",
-          "domains": [
-            "regexp:.*\\.ru$",
-            "regexp:.*\\.su$",
-            "regexp:.*\\.by$",
-            "regexp:.*\\.xn--p1ai$",
-            "domain:max.ru",
-            "domain:aif.ru",
-            "domain:aeroflot.ru",
-            "domain:avito.ru",
-            "domain:burgerkingrus.ru",
-            "domain:dellin.ru",
-            "domain:drive2.ru",
-            "domain:flypobeda.ru",
-            "domain:forbes.ru",
-            "domain:gazeta.ru",
-            "domain:gazprombank.ru",
-            "domain:gismeteo.ru",
-            "domain:hh.ru",
-            "domain:kontur.ru",
-            "domain:kontur.host",
-            "domain:kp.ru",
-            "domain:kuper.ru",
-            "domain:lenta.ru",
-            "domain:megamarket.ru",
-            "domain:megamarket.tech",
-            "domain:moex.com",
-            "domain:motivtelecom.ru",
-            "domain:ozonusercontent.com",
-            "domain:ozonapis.com",
-            "domain:pervye.ru",
-            "domain:psbank.ru",
-            "domain:rambler.ru",
-            "domain:rambler-co.ru",
-            "domain:rbc.ru",
-            "domain:reg.ru",
-            "domain:rg.ru",
-            "domain:ria.ru",
-            "domain:ruwiki.ru",
-            "domain:rustore.ru",
-            "domain:sirena-travel.ru",
-            "domain:sravni.ru",
-            "domain:t-j.ru",
-            "domain:tank-online.com",
-            "domain:taximaxim.ru",
-            "domain:tbank-online.com",
-            "domain:tildaapi.com",
-            "domain:tns-counter.ru",
-            "domain:tutu.ru",
-            "domain:vkvideo.ru",
-            "domain:ya.ru",
-            "domain:yastatic.net",
-            "domain:yandexcloud.net",
-            "domain:go.yandex",
-            "domain:ru.ruwiki.ru",
-            "domain:xn--90acagbhgpca7c8c7f.xn--p1ai",
-            "domain:xn--80ajghhoc2aj1c8b.xn--p1ai",
-            "domain:xn--90aivcdt6dxbc.xn--p1ai",
-            "domain:xn--b1aew.xn--p1ai",
-            "domain:api.oneme.ru",
-            "domain:fd.oneme.ru",
-            "domain:i.oneme.ru",
-            "domain:miniapps.max.ru",
-            "domain:sdk-api.apptracer.ru",
-            "domain:st.max.ru",
-            "domain:tracker-api.vk-analytics.ru",
-            "domain:whitei.net",
-            "domain:wbbasket.ru",
-            "domain:wbstatic.net",
-            "domain:wbcontent.net",
-            "domain:wbx-content.ru",
-            "domain:paywb.com",
-            "domain:2gis.io",
-            "domain:avito.st",
-            "domain:yastat.net",
-            "domain:naydex.net",
-            "domain:vk-cdn.net",
-            "domain:vk-cdn.me",
-            "domain:userapi.com",
-            "domain:vkuservideo.net",
-            "domain:vkuservideo.ru",
-            "domain:vkuseraudio.net",
-            "domain:vkuser.net",
-            "domain:mycdn.me",
-            "domain:imgsmail.ru",
-            "domain:mail.rambler.ru",
-            "domain:more.tv",
-            "domain:mos.ru",
-            "domain:www.gismeteo.ru",
-            "domain:st-ok-pts.cdn-vk.ru",
-            "domain:st-ok.cdn-vk.ru",
-            "domain:ozon.by",
-            "domain:ozon.com",
-            "domain:ozon.com.by",
-            "domain:ozon.com.kz",
-            "domain:ozon.kz",
-            "domain:ozon.tm",
-            "domain:ozonru.me",
-            "domain:geobasket.ru",
-            "domain:rwb.ru",
-            "domain:wb-basket.ru",
-            "domain:wbpay.ru",
-            "domain:wibes.ru",
-            "domain:stbid.ru",
-            "domain:1c-bitrix.ru",
-            "domain:1c.ru",
-            "domain:1cfresh.com",
-            "domain:1cloud.ru",
-            "domain:1internet.tv",
-            "domain:300.ya.ru",
-            "domain:47news.ru",
-            "domain:4meeting.me",
-            "domain:5ka.ru",
-            "domain:5post.market",
-            "domain:8ofpsm7zqu.a.trbcdn.net",
-            "domain:a.auth-nsdi.ru",
-            "domain:a.res-nsdi.ru",
-            "domain:abr.ru",
-            "domain:aclub.ru",
-            "domain:adriver.ru",
-            "domain:gov.ru",
-            "domain:alformacap.com",
-            "domain:alformacapital.com",
-            "domain:auth-nsdi.ru",
-            "domain:auto.ru",
-            "domain:av.ru",
-            "domain:b.auth-nsdi.ru",
-            "domain:b.res-nsdi.ru",
-            "domain:baltbank.ru",
-            "domain:banka-ui.dev",
-            "domain:banki.ru",
-            "domain:bankline.ru",
-            "domain:flocktory.com",
-            "domain:beta-bank.com",
-            "domain:bitrix24.ru",
-            "domain:boosty.to",
-            "domain:bronevik.com",
-            "domain:cdn-tinkoff.ru",
-            "domain:oversecure.org",
-            "domain:uxfeedback.ru",
-            "domain:serverstats.ru",
-            "domain:cdnsix.vk-com.ru",
-            "domain:speedstream.ru",
-            "domain:chizhik.club",
-            "domain:citydrive.ru",
-            "domain:clstorage.net",
-            "domain:yadro.ru",
-            "domain:credistory.ru",
-            "domain:csat.ru",
-            "domain:cscampus.ru",
-            "domain:d5de4k0ri8jba7ucdbt6.apigw.yandexcloud.net",
-            "domain:dbo-dengi.online",
-            "domain:dixy.ru",
-            "domain:dnevnik.ru",
-            "domain:dns-shop.ru",
-            "domain:dodopizza.ru",
-            "domain:dom.ru",
-            "domain:domclick.ru",
-            "domain:donationalerts.com",
-            "domain:drweb.ru",
-            "domain:e5.ru",
-            "domain:edadeal.io",
-            "domain:edadeal.ru",
-            "domain:targetads.io",
-            "domain:fastvps.ru",
-            "domain:fb-cdn.premier.one",
-            "domain:finuslugi.ru",
-            "domain:fivepost.ru",
-            "domain:fix-price.com",
-            "domain:gazprombank.tech",
-            "domain:gazprompay.ru",
-            "domain:get4click.ru",
-            "domain:gorodpay.ru",
-            "domain:gpb.ru",
-            "domain:gpbmobile.ru",
-            "domain:gpmdi.ru",
-            "domain:idx5.ru",
-            "domain:investalfabank.com",
-            "domain:iz.ru",
-            "domain:jivo.ru",
-            "domain:jivochat.com",
-            "domain:jivosite.com",
-            "domain:jsons.injector.3ebra.net",
-            "domain:jua5fcnytm.a.trbcdn.net",
-            "domain:jx5.ru",
-            "domain:kaspersky.com",
-            "domain:kaspersky.ru",
-            "domain:kazanexpress.ru",
-            "domain:kommersant.ru",
-            "domain:krasyar.ru",
-            "domain:krd.ru",
-            "domain:lenta.com",
-            "domain:lmru.tech",
-            "domain:magnit-ru.injector.3ebra.net",
-            "domain:magnit.ru",
-            "domain:tinkoff.ru",
-            "domain:memealerts.com",
-            "domain:mirpayonline.ru",
-            "domain:miya-news.online",
-            "domain:mm.ru",
-            "domain:mnogolososya.ru",
-            "domain:myapelsin.ru",
-            "domain:mymts.ru",
-            "domain:netmonet.co",
-            "domain:okko.sport",
-            "domain:okko.tv",
-            "domain:okolo.app",
-            "domain:oneme.ru",
-            "domain:perekrestok.ru",
-            "domain:rutubelist.ru",
-            "domain:pochta.ru",
-            "domain:psblog.ru",
-            "domain:adhigh.net",
-            "domain:qms.ru",
-            "domain:skcrtxr.com",
-            "domain:receive-sentry.lmru.tech",
-            "domain:res-nsdi.ru",
-            "domain:rostelecom.ru",
-            "domain:rshb.ru",
-            "domain:rt.ru",
-            "domain:rtbcdn.ru",
-            "domain:russiacalling.com",
-            "domain:rzd-bonus.ru",
-            "domain:sbermarket.ru",
-            "domain:sbermegamarket.ru",
-            "domain:sbermobile.ru",
-            "domain:sbpgpb.ru",
-            "domain:servicepipe.ru",
-            "domain:sistema-capital.com",
-            "domain:spvb.ru",
-            "domain:statad.ru",
-            "domain:stats.vk-portal.net",
-            "domain:svoy.academy",
-            "domain:tamtam.chat",
-            "domain:taxsee.com",
-            "domain:timeweb.cloud",
-            "domain:timeweb.com",
-            "domain:tips.tips",
-            "domain:tnt-online.ru",
-            "domain:tochka-tech.com",
-            "domain:tochka.com",
-            "domain:topdelivery.ru",
-            "domain:trbcdn.net",
-            "domain:tsx.x5static.net",
-            "domain:tu-tu.ru",
-            "domain:usedesk.ru",
-            "domain:vgtrk.ru",
-            "domain:victoria-group.ru",
-            "domain:volnamobile.ru",
-            "domain:wcm.weborama-tech.ru",
-            "domain:web-static.mindbox.ru",
-            "domain:whoosh.bike",
-            "domain:cbonds.ru",
-            "domain:wink.ru",
-            "domain:ws-api.oneme.ru",
-            "domain:vulpine.email",
-            "domain:cikrf.ru",
-            "domain:magnit.com",
-            "domain:x5.tech",
-            "domain:yota.ru",
-            "domain:youla-web-static.mrgcdn.ru",
-            "domain:youla.io",
-            "domain:youla.ru",
-            "domain:zentotem.net",
-            "domain:xn----7sb7akeedqd.xn--p1ai",
-            "domain:xn--80aacoonefzg3am8b1fsb.xn--p1ai",
-            "domain:xn--90ab2c.xn--p1ai",
-            "domain:xn--90aifd0aza.site",
-            "max.ru",
-            "full:go.yandex",
-            "full:ru.ruwiki.ru",
-            "full:st-ok-pts.cdn-vk.ru",
-            "full:st-ok.cdn-vk.ru",
-            "regexp:^(.+\\.)?mail\\.ru$",
-            "regexp:^(.+\\.)?yandex\\.(aero|az|by|cloud|co\\.il|com(\\.am|\\.ge|\\.ru|\\.tr|\\.ua)?|de|ee|eu|fi|fr|jobs|kg|kz|lt|lv|md|net|org|pl|ru|st|sx|tj|tm|tr|ua|uz)$",
-            "regexp:^(.+\\.)?vk\\.(com|ru)$",
-            "regexp:^(.+\\.)?ok(cdn)?\\.ru$",
-            "regexp:^(.+\\.)?2gis\\.(ae|am|az|by|com(\\.cy)?|cz|ge|kg|kz|ru|tj|ua|uz)$",
-            "regexp:^(.+\\.)?vtb\\.ru$",
-            "regexp:^(.+\\.)?rzd\\.ru$",
-            "regexp:^(.+\\.)?gosuslugi\\.ru$",
-            "regexp:^(.+\\.)?ozon(e)?\\.ru$",
-            "regexp:^(.+\\.)?wb\\.ru$",
-            "regexp:^(.+\\.)?wildberries\\.ru$",
-            "regexp:^(.+\\.)?kinopoisk\\.ru$",
-            "regexp:^(.+\\.)?alfa.*\\.ru$",
-            "regexp:^(.+\\.)?t(2|ele2)\\.ru$",
-            "regexp:^(.+\\.)?lemanapro\\.ru$",
-            "regexp:^(.+\\.)?rutube\\.ru$",
-            "regexp:^(.+\\.)?mts.*\\.ru$",
-            "regexp:^(.+\\.)?dzen.*\\.ru$",
-            "regexp:^(.+\\.)?x5.*\\.ru$",
-            "regexp:^(.+\\.)?beeline\\.ru$",
-            "regexp:^(.+\\.)?megafon\\.ru$",
-            "regexp:^alfa(-?[a-z]+)?\\.(ru|com|biz|st)$",
-            "regexp:^api\\.(a\\.mts|avito|expf|max|mindbox)\\.ru$",
-            "regexp:^vtb(-?[a-z0-9]+)?\\.(ru|com|in|digital|site|bank\\.in|fut\\.ru|corp\\.ru|promo)$",
-            "regexp:^[0-9]+\\.mc\\.yandex\\.ru$",
-            "regexp:^[0-9]{2}\\.img\\.avito\\.st$",
-            "regexp:^sun[0-9]+(-[0-9]+)?\\.userapi\\.com$",
-            "regexp:^sso-app[0-9]+\\.vtb\\.ru$"
-          ],
-          "timeoutMs": 5000,
-          "serveStale": true,
-          "disableCache": false,
-          "skipFallback": false,
-          "queryStrategy": "UseIPv4",
-          "serveExpiredTTL": 43200,
-          "disableFallbackIfMatch": true
-        }
+        "https://8.8.8.8/dns-query",
+        "https://1.1.1.1/dns-query",
+        "https://9.9.9.9/dns-query"
       ],
       "queryStrategy": "UseIPv4"
     },
@@ -11049,6 +10248,30 @@
             "bittorrent"
           ],
           "outboundTag": "direct"
+        },
+        {
+          "port": "53",
+          "type": "field",
+          "network": "tcp,udp",
+          "outboundTag": "dns-out"
+        },
+        {
+          "ip": [
+            "8.8.8.8",
+            "8.8.4.4",
+            "1.1.1.1",
+            "1.0.0.1",
+            "9.9.9.9",
+            "149.112.112.112"
+          ],
+          "type": "field",
+          "balancerTag": "ru_entry"
+        },
+        {
+          "port": "443",
+          "type": "field",
+          "network": "udp",
+          "outboundTag": "block"
         },
         {
           "domain": [
@@ -11389,10 +10612,6 @@
         {
           "type": "field",
           "network": "tcp,udp",
-          "inboundTag": [
-            "socks",
-            "http"
-          ],
           "balancerTag": "ru_entry"
         }
       ],
@@ -11417,7 +10636,7 @@
         }
       ],
       "domainMatcher": "hybrid",
-      "domainStrategy": "IPIfNonMatch"
+      "domainStrategy": "AsIs"
     },
     "inbounds": [
       {
@@ -11467,7 +10686,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-000a-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-000a-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -11496,7 +10715,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-000a-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-000a-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -11529,7 +10748,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-000a-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-000a-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -11562,7 +10781,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-000a-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-000a-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -11595,7 +10814,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-000a-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-000a-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -11628,7 +10847,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-000a-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-000a-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -11657,7 +10876,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-000a-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-000a-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -11686,7 +10905,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-000a-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-000a-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -11715,7 +10934,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-000a-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-000a-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -11744,7 +10963,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-000a-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-000a-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -11773,7 +10992,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-000a-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-000a-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -11802,7 +11021,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-000a-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-000a-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -11822,9 +11041,100 @@
         }
       },
       {
+        "tag": "proxy-13",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "barryton.absolutegamehub.com",
+              "port": 443,
+              "users": [
+                {
+                  "id": "76b764f1-81c6-000a-9ad3-e0852d7133bf",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "tcpSettings": {},
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "barryton.absolutegamehub.com",
+            "publicKey": "LsZy-JL2YvJ6ItDX9zy8llgpf1AgJN4fA_fyF6wZnkw",
+            "fingerprint": "edge"
+          }
+        }
+      },
+      {
+        "tag": "proxy-14",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "kommy.absolutegamehub.com",
+              "port": 443,
+              "users": [
+                {
+                  "id": "76b764f1-81c6-000a-9ad3-e0852d7133bf",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "tcpSettings": {},
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "kommy.absolutegamehub.com",
+            "publicKey": "uY2fZYtrzFj1-riaWoLNJoEZG7D7dMWGmCZoQWjnXlQ",
+            "fingerprint": "edge"
+          }
+        }
+      },
+      {
+        "tag": "proxy-15",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "vagon.absolutegamehub.com",
+              "port": 443,
+              "users": [
+                {
+                  "id": "76b764f1-81c6-000a-9ad3-e0852d7133bf",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "tcpSettings": {},
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "vagon.absolutegamehub.com",
+            "publicKey": "9kfD5WfsZoo7CmtbReN9IqsQY12OX6Q7Exzfwo7pWmI",
+            "fingerprint": "edge"
+          }
+        }
+      },
+      {
         "tag": "direct",
         "protocol": "freedom",
         "settings": {}
+      },
+      {
+        "tag": "dns-out",
+        "protocol": "dns"
       },
       {
         "tag": "block",
@@ -11840,7 +11150,9 @@
       "enableConcurrency": true
     },
     "remarks": "🏳️🇫🇮 Финляндия",
-    "meta": {}
+    "meta": {
+      "serverDescription": "ð Ð¢Ð¾Ð»ÑÐºÐ¾ Ð¿ÑÐ¸ Ð±ÐµÐ»ÑÑ ÑÐ¿Ð¸ÑÐºÐ°Ñ ð"
+    }
   },
   {
     "dns": {
@@ -19692,351 +19004,10 @@
   },
   {
     "dns": {
-      "hosts": {
-        "dns.quad9.net": [
-          "9.9.9.9",
-          "149.112.112.112"
-        ],
-        "dns.cloudflare.com": [
-          "1.1.1.1",
-          "1.0.0.1"
-        ],
-        "common.dot.dns.yandex.net": [
-          "77.88.8.8",
-          "77.88.8.1"
-        ],
-        "unfiltered.adguard-dns.com": [
-          "94.140.14.140",
-          "94.140.14.141"
-        ]
-      },
       "servers": [
-        {
-          "address": "https://dns.cloudflare.com/dns-query",
-          "timeoutMs": 5000,
-          "queryStrategy": "UseIPv4"
-        },
-        {
-          "address": "https://dns.quad9.net/dns-query",
-          "timeoutMs": 5000,
-          "queryStrategy": "UseIPv4"
-        },
-        {
-          "address": "https://unfiltered.adguard-dns.com/dns-query",
-          "timeoutMs": 5000,
-          "queryStrategy": "UseIPv4"
-        },
-        {
-          "address": "https://common.dot.dns.yandex.net/dns-query",
-          "domains": [
-            "regexp:.*\\.ru$",
-            "regexp:.*\\.su$",
-            "regexp:.*\\.by$",
-            "regexp:.*\\.xn--p1ai$",
-            "domain:max.ru",
-            "domain:aif.ru",
-            "domain:aeroflot.ru",
-            "domain:avito.ru",
-            "domain:burgerkingrus.ru",
-            "domain:dellin.ru",
-            "domain:drive2.ru",
-            "domain:flypobeda.ru",
-            "domain:forbes.ru",
-            "domain:gazeta.ru",
-            "domain:gazprombank.ru",
-            "domain:gismeteo.ru",
-            "domain:hh.ru",
-            "domain:kontur.ru",
-            "domain:kontur.host",
-            "domain:kp.ru",
-            "domain:kuper.ru",
-            "domain:lenta.ru",
-            "domain:megamarket.ru",
-            "domain:megamarket.tech",
-            "domain:moex.com",
-            "domain:motivtelecom.ru",
-            "domain:ozonusercontent.com",
-            "domain:ozonapis.com",
-            "domain:pervye.ru",
-            "domain:psbank.ru",
-            "domain:rambler.ru",
-            "domain:rambler-co.ru",
-            "domain:rbc.ru",
-            "domain:reg.ru",
-            "domain:rg.ru",
-            "domain:ria.ru",
-            "domain:ruwiki.ru",
-            "domain:rustore.ru",
-            "domain:sirena-travel.ru",
-            "domain:sravni.ru",
-            "domain:t-j.ru",
-            "domain:tank-online.com",
-            "domain:taximaxim.ru",
-            "domain:tbank-online.com",
-            "domain:tildaapi.com",
-            "domain:tns-counter.ru",
-            "domain:tutu.ru",
-            "domain:vkvideo.ru",
-            "domain:ya.ru",
-            "domain:yastatic.net",
-            "domain:yandexcloud.net",
-            "domain:go.yandex",
-            "domain:ru.ruwiki.ru",
-            "domain:xn--90acagbhgpca7c8c7f.xn--p1ai",
-            "domain:xn--80ajghhoc2aj1c8b.xn--p1ai",
-            "domain:xn--90aivcdt6dxbc.xn--p1ai",
-            "domain:xn--b1aew.xn--p1ai",
-            "domain:api.oneme.ru",
-            "domain:fd.oneme.ru",
-            "domain:i.oneme.ru",
-            "domain:miniapps.max.ru",
-            "domain:sdk-api.apptracer.ru",
-            "domain:st.max.ru",
-            "domain:tracker-api.vk-analytics.ru",
-            "domain:whitei.net",
-            "domain:wbbasket.ru",
-            "domain:wbstatic.net",
-            "domain:wbcontent.net",
-            "domain:wbx-content.ru",
-            "domain:paywb.com",
-            "domain:2gis.io",
-            "domain:avito.st",
-            "domain:yastat.net",
-            "domain:naydex.net",
-            "domain:vk-cdn.net",
-            "domain:vk-cdn.me",
-            "domain:userapi.com",
-            "domain:vkuservideo.net",
-            "domain:vkuservideo.ru",
-            "domain:vkuseraudio.net",
-            "domain:vkuser.net",
-            "domain:mycdn.me",
-            "domain:imgsmail.ru",
-            "domain:mail.rambler.ru",
-            "domain:more.tv",
-            "domain:mos.ru",
-            "domain:www.gismeteo.ru",
-            "domain:st-ok-pts.cdn-vk.ru",
-            "domain:st-ok.cdn-vk.ru",
-            "domain:ozon.by",
-            "domain:ozon.com",
-            "domain:ozon.com.by",
-            "domain:ozon.com.kz",
-            "domain:ozon.kz",
-            "domain:ozon.tm",
-            "domain:ozonru.me",
-            "domain:geobasket.ru",
-            "domain:rwb.ru",
-            "domain:wb-basket.ru",
-            "domain:wbpay.ru",
-            "domain:wibes.ru",
-            "domain:stbid.ru",
-            "domain:1c-bitrix.ru",
-            "domain:1c.ru",
-            "domain:1cfresh.com",
-            "domain:1cloud.ru",
-            "domain:1internet.tv",
-            "domain:300.ya.ru",
-            "domain:47news.ru",
-            "domain:4meeting.me",
-            "domain:5ka.ru",
-            "domain:5post.market",
-            "domain:8ofpsm7zqu.a.trbcdn.net",
-            "domain:a.auth-nsdi.ru",
-            "domain:a.res-nsdi.ru",
-            "domain:abr.ru",
-            "domain:aclub.ru",
-            "domain:adriver.ru",
-            "domain:gov.ru",
-            "domain:alformacap.com",
-            "domain:alformacapital.com",
-            "domain:auth-nsdi.ru",
-            "domain:auto.ru",
-            "domain:av.ru",
-            "domain:b.auth-nsdi.ru",
-            "domain:b.res-nsdi.ru",
-            "domain:baltbank.ru",
-            "domain:banka-ui.dev",
-            "domain:banki.ru",
-            "domain:bankline.ru",
-            "domain:flocktory.com",
-            "domain:beta-bank.com",
-            "domain:bitrix24.ru",
-            "domain:boosty.to",
-            "domain:bronevik.com",
-            "domain:cdn-tinkoff.ru",
-            "domain:oversecure.org",
-            "domain:uxfeedback.ru",
-            "domain:serverstats.ru",
-            "domain:cdnsix.vk-com.ru",
-            "domain:speedstream.ru",
-            "domain:chizhik.club",
-            "domain:citydrive.ru",
-            "domain:clstorage.net",
-            "domain:yadro.ru",
-            "domain:credistory.ru",
-            "domain:csat.ru",
-            "domain:cscampus.ru",
-            "domain:d5de4k0ri8jba7ucdbt6.apigw.yandexcloud.net",
-            "domain:dbo-dengi.online",
-            "domain:dixy.ru",
-            "domain:dnevnik.ru",
-            "domain:dns-shop.ru",
-            "domain:dodopizza.ru",
-            "domain:dom.ru",
-            "domain:domclick.ru",
-            "domain:donationalerts.com",
-            "domain:drweb.ru",
-            "domain:e5.ru",
-            "domain:edadeal.io",
-            "domain:edadeal.ru",
-            "domain:targetads.io",
-            "domain:fastvps.ru",
-            "domain:fb-cdn.premier.one",
-            "domain:finuslugi.ru",
-            "domain:fivepost.ru",
-            "domain:fix-price.com",
-            "domain:gazprombank.tech",
-            "domain:gazprompay.ru",
-            "domain:get4click.ru",
-            "domain:gorodpay.ru",
-            "domain:gpb.ru",
-            "domain:gpbmobile.ru",
-            "domain:gpmdi.ru",
-            "domain:idx5.ru",
-            "domain:investalfabank.com",
-            "domain:iz.ru",
-            "domain:jivo.ru",
-            "domain:jivochat.com",
-            "domain:jivosite.com",
-            "domain:jsons.injector.3ebra.net",
-            "domain:jua5fcnytm.a.trbcdn.net",
-            "domain:jx5.ru",
-            "domain:kaspersky.com",
-            "domain:kaspersky.ru",
-            "domain:kazanexpress.ru",
-            "domain:kommersant.ru",
-            "domain:krasyar.ru",
-            "domain:krd.ru",
-            "domain:lenta.com",
-            "domain:lmru.tech",
-            "domain:magnit-ru.injector.3ebra.net",
-            "domain:magnit.ru",
-            "domain:tinkoff.ru",
-            "domain:memealerts.com",
-            "domain:mirpayonline.ru",
-            "domain:miya-news.online",
-            "domain:mm.ru",
-            "domain:mnogolososya.ru",
-            "domain:myapelsin.ru",
-            "domain:mymts.ru",
-            "domain:netmonet.co",
-            "domain:okko.sport",
-            "domain:okko.tv",
-            "domain:okolo.app",
-            "domain:oneme.ru",
-            "domain:perekrestok.ru",
-            "domain:rutubelist.ru",
-            "domain:pochta.ru",
-            "domain:psblog.ru",
-            "domain:adhigh.net",
-            "domain:qms.ru",
-            "domain:skcrtxr.com",
-            "domain:receive-sentry.lmru.tech",
-            "domain:res-nsdi.ru",
-            "domain:rostelecom.ru",
-            "domain:rshb.ru",
-            "domain:rt.ru",
-            "domain:rtbcdn.ru",
-            "domain:russiacalling.com",
-            "domain:rzd-bonus.ru",
-            "domain:sbermarket.ru",
-            "domain:sbermegamarket.ru",
-            "domain:sbermobile.ru",
-            "domain:sbpgpb.ru",
-            "domain:servicepipe.ru",
-            "domain:sistema-capital.com",
-            "domain:spvb.ru",
-            "domain:statad.ru",
-            "domain:stats.vk-portal.net",
-            "domain:svoy.academy",
-            "domain:tamtam.chat",
-            "domain:taxsee.com",
-            "domain:timeweb.cloud",
-            "domain:timeweb.com",
-            "domain:tips.tips",
-            "domain:tnt-online.ru",
-            "domain:tochka-tech.com",
-            "domain:tochka.com",
-            "domain:topdelivery.ru",
-            "domain:trbcdn.net",
-            "domain:tsx.x5static.net",
-            "domain:tu-tu.ru",
-            "domain:usedesk.ru",
-            "domain:vgtrk.ru",
-            "domain:victoria-group.ru",
-            "domain:volnamobile.ru",
-            "domain:wcm.weborama-tech.ru",
-            "domain:web-static.mindbox.ru",
-            "domain:whoosh.bike",
-            "domain:cbonds.ru",
-            "domain:wink.ru",
-            "domain:ws-api.oneme.ru",
-            "domain:vulpine.email",
-            "domain:cikrf.ru",
-            "domain:magnit.com",
-            "domain:x5.tech",
-            "domain:yota.ru",
-            "domain:youla-web-static.mrgcdn.ru",
-            "domain:youla.io",
-            "domain:youla.ru",
-            "domain:zentotem.net",
-            "domain:xn----7sb7akeedqd.xn--p1ai",
-            "domain:xn--80aacoonefzg3am8b1fsb.xn--p1ai",
-            "domain:xn--90ab2c.xn--p1ai",
-            "domain:xn--90aifd0aza.site",
-            "max.ru",
-            "full:go.yandex",
-            "full:ru.ruwiki.ru",
-            "full:st-ok-pts.cdn-vk.ru",
-            "full:st-ok.cdn-vk.ru",
-            "regexp:^(.+\\.)?mail\\.ru$",
-            "regexp:^(.+\\.)?yandex\\.(aero|az|by|cloud|co\\.il|com(\\.am|\\.ge|\\.ru|\\.tr|\\.ua)?|de|ee|eu|fi|fr|jobs|kg|kz|lt|lv|md|net|org|pl|ru|st|sx|tj|tm|tr|ua|uz)$",
-            "regexp:^(.+\\.)?vk\\.(com|ru)$",
-            "regexp:^(.+\\.)?ok(cdn)?\\.ru$",
-            "regexp:^(.+\\.)?2gis\\.(ae|am|az|by|com(\\.cy)?|cz|ge|kg|kz|ru|tj|ua|uz)$",
-            "regexp:^(.+\\.)?vtb\\.ru$",
-            "regexp:^(.+\\.)?rzd\\.ru$",
-            "regexp:^(.+\\.)?gosuslugi\\.ru$",
-            "regexp:^(.+\\.)?ozon(e)?\\.ru$",
-            "regexp:^(.+\\.)?wb\\.ru$",
-            "regexp:^(.+\\.)?wildberries\\.ru$",
-            "regexp:^(.+\\.)?kinopoisk\\.ru$",
-            "regexp:^(.+\\.)?alfa.*\\.ru$",
-            "regexp:^(.+\\.)?t(2|ele2)\\.ru$",
-            "regexp:^(.+\\.)?lemanapro\\.ru$",
-            "regexp:^(.+\\.)?rutube\\.ru$",
-            "regexp:^(.+\\.)?mts.*\\.ru$",
-            "regexp:^(.+\\.)?dzen.*\\.ru$",
-            "regexp:^(.+\\.)?x5.*\\.ru$",
-            "regexp:^(.+\\.)?beeline\\.ru$",
-            "regexp:^(.+\\.)?megafon\\.ru$",
-            "regexp:^alfa(-?[a-z]+)?\\.(ru|com|biz|st)$",
-            "regexp:^api\\.(a\\.mts|avito|expf|max|mindbox)\\.ru$",
-            "regexp:^vtb(-?[a-z0-9]+)?\\.(ru|com|in|digital|site|bank\\.in|fut\\.ru|corp\\.ru|promo)$",
-            "regexp:^[0-9]+\\.mc\\.yandex\\.ru$",
-            "regexp:^[0-9]{2}\\.img\\.avito\\.st$",
-            "regexp:^sun[0-9]+(-[0-9]+)?\\.userapi\\.com$",
-            "regexp:^sso-app[0-9]+\\.vtb\\.ru$"
-          ],
-          "timeoutMs": 5000,
-          "serveStale": true,
-          "disableCache": false,
-          "skipFallback": false,
-          "queryStrategy": "UseIPv4",
-          "serveExpiredTTL": 43200,
-          "disableFallbackIfMatch": true
-        }
+        "https://8.8.8.8/dns-query",
+        "https://1.1.1.1/dns-query",
+        "https://9.9.9.9/dns-query"
       ],
       "queryStrategy": "UseIPv4"
     },
@@ -20048,6 +19019,30 @@
             "bittorrent"
           ],
           "outboundTag": "direct"
+        },
+        {
+          "port": "53",
+          "type": "field",
+          "network": "tcp,udp",
+          "outboundTag": "dns-out"
+        },
+        {
+          "ip": [
+            "8.8.8.8",
+            "8.8.4.4",
+            "1.1.1.1",
+            "1.0.0.1",
+            "9.9.9.9",
+            "149.112.112.112"
+          ],
+          "type": "field",
+          "balancerTag": "ru_entry"
+        },
+        {
+          "port": "443",
+          "type": "field",
+          "network": "udp",
+          "outboundTag": "block"
         },
         {
           "domain": [
@@ -20388,10 +19383,6 @@
         {
           "type": "field",
           "network": "tcp,udp",
-          "inboundTag": [
-            "socks",
-            "http"
-          ],
           "balancerTag": "ru_entry"
         }
       ],
@@ -20416,7 +19407,7 @@
         }
       ],
       "domainMatcher": "hybrid",
-      "domainStrategy": "IPIfNonMatch"
+      "domainStrategy": "AsIs"
     },
     "inbounds": [
       {
@@ -20466,7 +19457,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0064-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0064-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -20481,7 +19472,7 @@
           "realitySettings": {
             "serverName": "gluecon.absolutegamehub.com",
             "publicKey": "b0KCKrAf4zYWdkbv_DpbseMEDu_uz20rGUDtJO9qq1c",
-            "fingerprint": "firefox"
+            "fingerprint": "edge"
           }
         }
       },
@@ -20495,7 +19486,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0064-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0064-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -20528,7 +19519,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0064-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0064-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -20561,7 +19552,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0064-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0064-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -20594,7 +19585,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0064-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0064-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -20623,7 +19614,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0064-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0064-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -20652,7 +19643,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0064-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0064-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -20681,7 +19672,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0064-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0064-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -20710,7 +19701,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0064-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0064-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -20739,7 +19730,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0064-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0064-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -20768,7 +19759,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0064-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0064-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -20788,9 +19779,100 @@
         }
       },
       {
+        "tag": "proxy-12",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "barryton.absolutegamehub.com",
+              "port": 443,
+              "users": [
+                {
+                  "id": "76b764f1-81c6-0064-9ad3-e0852d7133bf",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "tcpSettings": {},
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "barryton.absolutegamehub.com",
+            "publicKey": "LsZy-JL2YvJ6ItDX9zy8llgpf1AgJN4fA_fyF6wZnkw",
+            "fingerprint": "edge"
+          }
+        }
+      },
+      {
+        "tag": "proxy-13",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "kommy.absolutegamehub.com",
+              "port": 443,
+              "users": [
+                {
+                  "id": "76b764f1-81c6-0064-9ad3-e0852d7133bf",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "tcpSettings": {},
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "kommy.absolutegamehub.com",
+            "publicKey": "uY2fZYtrzFj1-riaWoLNJoEZG7D7dMWGmCZoQWjnXlQ",
+            "fingerprint": "edge"
+          }
+        }
+      },
+      {
+        "tag": "proxy-14",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "vagon.absolutegamehub.com",
+              "port": 443,
+              "users": [
+                {
+                  "id": "76b764f1-81c6-0064-9ad3-e0852d7133bf",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "tcpSettings": {},
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "vagon.absolutegamehub.com",
+            "publicKey": "9kfD5WfsZoo7CmtbReN9IqsQY12OX6Q7Exzfwo7pWmI",
+            "fingerprint": "edge"
+          }
+        }
+      },
+      {
         "tag": "direct",
         "protocol": "freedom",
         "settings": {}
+      },
+      {
+        "tag": "dns-out",
+        "protocol": "dns"
       },
       {
         "tag": "block",
@@ -20806,355 +19888,16 @@
       "enableConcurrency": true
     },
     "remarks": "🏳️🇷🇺 Россия",
-    "meta": {}
+    "meta": {
+      "serverDescription": "ð Ð¢Ð¾Ð»ÑÐºÐ¾ Ð¿ÑÐ¸ Ð±ÐµÐ»ÑÑ ÑÐ¿Ð¸ÑÐºÐ°Ñ ð"
+    }
   },
   {
     "dns": {
-      "hosts": {
-        "dns.quad9.net": [
-          "9.9.9.9",
-          "149.112.112.112"
-        ],
-        "dns.cloudflare.com": [
-          "1.1.1.1",
-          "1.0.0.1"
-        ],
-        "common.dot.dns.yandex.net": [
-          "77.88.8.8",
-          "77.88.8.1"
-        ],
-        "unfiltered.adguard-dns.com": [
-          "94.140.14.140",
-          "94.140.14.141"
-        ]
-      },
       "servers": [
-        {
-          "address": "https://dns.cloudflare.com/dns-query",
-          "timeoutMs": 5000,
-          "queryStrategy": "UseIPv4"
-        },
-        {
-          "address": "https://dns.quad9.net/dns-query",
-          "timeoutMs": 5000,
-          "queryStrategy": "UseIPv4"
-        },
-        {
-          "address": "https://unfiltered.adguard-dns.com/dns-query",
-          "timeoutMs": 5000,
-          "queryStrategy": "UseIPv4"
-        },
-        {
-          "address": "https://common.dot.dns.yandex.net/dns-query",
-          "domains": [
-            "regexp:.*\\.ru$",
-            "regexp:.*\\.su$",
-            "regexp:.*\\.by$",
-            "regexp:.*\\.xn--p1ai$",
-            "domain:max.ru",
-            "domain:aif.ru",
-            "domain:aeroflot.ru",
-            "domain:avito.ru",
-            "domain:burgerkingrus.ru",
-            "domain:dellin.ru",
-            "domain:drive2.ru",
-            "domain:flypobeda.ru",
-            "domain:forbes.ru",
-            "domain:gazeta.ru",
-            "domain:gazprombank.ru",
-            "domain:gismeteo.ru",
-            "domain:hh.ru",
-            "domain:kontur.ru",
-            "domain:kontur.host",
-            "domain:kp.ru",
-            "domain:kuper.ru",
-            "domain:lenta.ru",
-            "domain:megamarket.ru",
-            "domain:megamarket.tech",
-            "domain:moex.com",
-            "domain:motivtelecom.ru",
-            "domain:ozonusercontent.com",
-            "domain:ozonapis.com",
-            "domain:pervye.ru",
-            "domain:psbank.ru",
-            "domain:rambler.ru",
-            "domain:rambler-co.ru",
-            "domain:rbc.ru",
-            "domain:reg.ru",
-            "domain:rg.ru",
-            "domain:ria.ru",
-            "domain:ruwiki.ru",
-            "domain:rustore.ru",
-            "domain:sirena-travel.ru",
-            "domain:sravni.ru",
-            "domain:t-j.ru",
-            "domain:tank-online.com",
-            "domain:taximaxim.ru",
-            "domain:tbank-online.com",
-            "domain:tildaapi.com",
-            "domain:tns-counter.ru",
-            "domain:tutu.ru",
-            "domain:vkvideo.ru",
-            "domain:ya.ru",
-            "domain:yastatic.net",
-            "domain:yandexcloud.net",
-            "domain:go.yandex",
-            "domain:ru.ruwiki.ru",
-            "domain:xn--90acagbhgpca7c8c7f.xn--p1ai",
-            "domain:xn--80ajghhoc2aj1c8b.xn--p1ai",
-            "domain:xn--90aivcdt6dxbc.xn--p1ai",
-            "domain:xn--b1aew.xn--p1ai",
-            "domain:api.oneme.ru",
-            "domain:fd.oneme.ru",
-            "domain:i.oneme.ru",
-            "domain:miniapps.max.ru",
-            "domain:sdk-api.apptracer.ru",
-            "domain:st.max.ru",
-            "domain:tracker-api.vk-analytics.ru",
-            "domain:whitei.net",
-            "domain:wbbasket.ru",
-            "domain:wbstatic.net",
-            "domain:wbcontent.net",
-            "domain:wbx-content.ru",
-            "domain:paywb.com",
-            "domain:2gis.io",
-            "domain:avito.st",
-            "domain:yastat.net",
-            "domain:naydex.net",
-            "domain:vk-cdn.net",
-            "domain:vk-cdn.me",
-            "domain:userapi.com",
-            "domain:vkuservideo.net",
-            "domain:vkuservideo.ru",
-            "domain:vkuseraudio.net",
-            "domain:vkuser.net",
-            "domain:mycdn.me",
-            "domain:imgsmail.ru",
-            "domain:mail.rambler.ru",
-            "domain:more.tv",
-            "domain:mos.ru",
-            "domain:www.gismeteo.ru",
-            "domain:st-ok-pts.cdn-vk.ru",
-            "domain:st-ok.cdn-vk.ru",
-            "domain:ozon.by",
-            "domain:ozon.com",
-            "domain:ozon.com.by",
-            "domain:ozon.com.kz",
-            "domain:ozon.kz",
-            "domain:ozon.tm",
-            "domain:ozonru.me",
-            "domain:geobasket.ru",
-            "domain:rwb.ru",
-            "domain:wb-basket.ru",
-            "domain:wbpay.ru",
-            "domain:wibes.ru",
-            "domain:stbid.ru",
-            "domain:1c-bitrix.ru",
-            "domain:1c.ru",
-            "domain:1cfresh.com",
-            "domain:1cloud.ru",
-            "domain:1internet.tv",
-            "domain:300.ya.ru",
-            "domain:47news.ru",
-            "domain:4meeting.me",
-            "domain:5ka.ru",
-            "domain:5post.market",
-            "domain:8ofpsm7zqu.a.trbcdn.net",
-            "domain:a.auth-nsdi.ru",
-            "domain:a.res-nsdi.ru",
-            "domain:abr.ru",
-            "domain:aclub.ru",
-            "domain:adriver.ru",
-            "domain:gov.ru",
-            "domain:alformacap.com",
-            "domain:alformacapital.com",
-            "domain:auth-nsdi.ru",
-            "domain:auto.ru",
-            "domain:av.ru",
-            "domain:b.auth-nsdi.ru",
-            "domain:b.res-nsdi.ru",
-            "domain:baltbank.ru",
-            "domain:banka-ui.dev",
-            "domain:banki.ru",
-            "domain:bankline.ru",
-            "domain:flocktory.com",
-            "domain:beta-bank.com",
-            "domain:bitrix24.ru",
-            "domain:boosty.to",
-            "domain:bronevik.com",
-            "domain:cdn-tinkoff.ru",
-            "domain:oversecure.org",
-            "domain:uxfeedback.ru",
-            "domain:serverstats.ru",
-            "domain:cdnsix.vk-com.ru",
-            "domain:speedstream.ru",
-            "domain:chizhik.club",
-            "domain:citydrive.ru",
-            "domain:clstorage.net",
-            "domain:yadro.ru",
-            "domain:credistory.ru",
-            "domain:csat.ru",
-            "domain:cscampus.ru",
-            "domain:d5de4k0ri8jba7ucdbt6.apigw.yandexcloud.net",
-            "domain:dbo-dengi.online",
-            "domain:dixy.ru",
-            "domain:dnevnik.ru",
-            "domain:dns-shop.ru",
-            "domain:dodopizza.ru",
-            "domain:dom.ru",
-            "domain:domclick.ru",
-            "domain:donationalerts.com",
-            "domain:drweb.ru",
-            "domain:e5.ru",
-            "domain:edadeal.io",
-            "domain:edadeal.ru",
-            "domain:targetads.io",
-            "domain:fastvps.ru",
-            "domain:fb-cdn.premier.one",
-            "domain:finuslugi.ru",
-            "domain:fivepost.ru",
-            "domain:fix-price.com",
-            "domain:gazprombank.tech",
-            "domain:gazprompay.ru",
-            "domain:get4click.ru",
-            "domain:gorodpay.ru",
-            "domain:gpb.ru",
-            "domain:gpbmobile.ru",
-            "domain:gpmdi.ru",
-            "domain:idx5.ru",
-            "domain:investalfabank.com",
-            "domain:iz.ru",
-            "domain:jivo.ru",
-            "domain:jivochat.com",
-            "domain:jivosite.com",
-            "domain:jsons.injector.3ebra.net",
-            "domain:jua5fcnytm.a.trbcdn.net",
-            "domain:jx5.ru",
-            "domain:kaspersky.com",
-            "domain:kaspersky.ru",
-            "domain:kazanexpress.ru",
-            "domain:kommersant.ru",
-            "domain:krasyar.ru",
-            "domain:krd.ru",
-            "domain:lenta.com",
-            "domain:lmru.tech",
-            "domain:magnit-ru.injector.3ebra.net",
-            "domain:magnit.ru",
-            "domain:tinkoff.ru",
-            "domain:memealerts.com",
-            "domain:mirpayonline.ru",
-            "domain:miya-news.online",
-            "domain:mm.ru",
-            "domain:mnogolososya.ru",
-            "domain:myapelsin.ru",
-            "domain:mymts.ru",
-            "domain:netmonet.co",
-            "domain:okko.sport",
-            "domain:okko.tv",
-            "domain:okolo.app",
-            "domain:oneme.ru",
-            "domain:perekrestok.ru",
-            "domain:rutubelist.ru",
-            "domain:pochta.ru",
-            "domain:psblog.ru",
-            "domain:adhigh.net",
-            "domain:qms.ru",
-            "domain:skcrtxr.com",
-            "domain:receive-sentry.lmru.tech",
-            "domain:res-nsdi.ru",
-            "domain:rostelecom.ru",
-            "domain:rshb.ru",
-            "domain:rt.ru",
-            "domain:rtbcdn.ru",
-            "domain:russiacalling.com",
-            "domain:rzd-bonus.ru",
-            "domain:sbermarket.ru",
-            "domain:sbermegamarket.ru",
-            "domain:sbermobile.ru",
-            "domain:sbpgpb.ru",
-            "domain:servicepipe.ru",
-            "domain:sistema-capital.com",
-            "domain:spvb.ru",
-            "domain:statad.ru",
-            "domain:stats.vk-portal.net",
-            "domain:svoy.academy",
-            "domain:tamtam.chat",
-            "domain:taxsee.com",
-            "domain:timeweb.cloud",
-            "domain:timeweb.com",
-            "domain:tips.tips",
-            "domain:tnt-online.ru",
-            "domain:tochka-tech.com",
-            "domain:tochka.com",
-            "domain:topdelivery.ru",
-            "domain:trbcdn.net",
-            "domain:tsx.x5static.net",
-            "domain:tu-tu.ru",
-            "domain:usedesk.ru",
-            "domain:vgtrk.ru",
-            "domain:victoria-group.ru",
-            "domain:volnamobile.ru",
-            "domain:wcm.weborama-tech.ru",
-            "domain:web-static.mindbox.ru",
-            "domain:whoosh.bike",
-            "domain:cbonds.ru",
-            "domain:wink.ru",
-            "domain:ws-api.oneme.ru",
-            "domain:vulpine.email",
-            "domain:cikrf.ru",
-            "domain:magnit.com",
-            "domain:x5.tech",
-            "domain:yota.ru",
-            "domain:youla-web-static.mrgcdn.ru",
-            "domain:youla.io",
-            "domain:youla.ru",
-            "domain:zentotem.net",
-            "domain:xn----7sb7akeedqd.xn--p1ai",
-            "domain:xn--80aacoonefzg3am8b1fsb.xn--p1ai",
-            "domain:xn--90ab2c.xn--p1ai",
-            "domain:xn--90aifd0aza.site",
-            "max.ru",
-            "full:go.yandex",
-            "full:ru.ruwiki.ru",
-            "full:st-ok-pts.cdn-vk.ru",
-            "full:st-ok.cdn-vk.ru",
-            "regexp:^(.+\\.)?mail\\.ru$",
-            "regexp:^(.+\\.)?yandex\\.(aero|az|by|cloud|co\\.il|com(\\.am|\\.ge|\\.ru|\\.tr|\\.ua)?|de|ee|eu|fi|fr|jobs|kg|kz|lt|lv|md|net|org|pl|ru|st|sx|tj|tm|tr|ua|uz)$",
-            "regexp:^(.+\\.)?vk\\.(com|ru)$",
-            "regexp:^(.+\\.)?ok(cdn)?\\.ru$",
-            "regexp:^(.+\\.)?2gis\\.(ae|am|az|by|com(\\.cy)?|cz|ge|kg|kz|ru|tj|ua|uz)$",
-            "regexp:^(.+\\.)?vtb\\.ru$",
-            "regexp:^(.+\\.)?rzd\\.ru$",
-            "regexp:^(.+\\.)?gosuslugi\\.ru$",
-            "regexp:^(.+\\.)?ozon(e)?\\.ru$",
-            "regexp:^(.+\\.)?wb\\.ru$",
-            "regexp:^(.+\\.)?wildberries\\.ru$",
-            "regexp:^(.+\\.)?kinopoisk\\.ru$",
-            "regexp:^(.+\\.)?alfa.*\\.ru$",
-            "regexp:^(.+\\.)?t(2|ele2)\\.ru$",
-            "regexp:^(.+\\.)?lemanapro\\.ru$",
-            "regexp:^(.+\\.)?rutube\\.ru$",
-            "regexp:^(.+\\.)?mts.*\\.ru$",
-            "regexp:^(.+\\.)?dzen.*\\.ru$",
-            "regexp:^(.+\\.)?x5.*\\.ru$",
-            "regexp:^(.+\\.)?beeline\\.ru$",
-            "regexp:^(.+\\.)?megafon\\.ru$",
-            "regexp:^alfa(-?[a-z]+)?\\.(ru|com|biz|st)$",
-            "regexp:^api\\.(a\\.mts|avito|expf|max|mindbox)\\.ru$",
-            "regexp:^vtb(-?[a-z0-9]+)?\\.(ru|com|in|digital|site|bank\\.in|fut\\.ru|corp\\.ru|promo)$",
-            "regexp:^[0-9]+\\.mc\\.yandex\\.ru$",
-            "regexp:^[0-9]{2}\\.img\\.avito\\.st$",
-            "regexp:^sun[0-9]+(-[0-9]+)?\\.userapi\\.com$",
-            "regexp:^sso-app[0-9]+\\.vtb\\.ru$"
-          ],
-          "timeoutMs": 5000,
-          "serveStale": true,
-          "disableCache": false,
-          "skipFallback": false,
-          "queryStrategy": "UseIPv4",
-          "serveExpiredTTL": 43200,
-          "disableFallbackIfMatch": true
-        }
+        "https://8.8.8.8/dns-query",
+        "https://1.1.1.1/dns-query",
+        "https://9.9.9.9/dns-query"
       ],
       "queryStrategy": "UseIPv4"
     },
@@ -21166,6 +19909,30 @@
             "bittorrent"
           ],
           "outboundTag": "direct"
+        },
+        {
+          "port": "53",
+          "type": "field",
+          "network": "tcp,udp",
+          "outboundTag": "dns-out"
+        },
+        {
+          "ip": [
+            "8.8.8.8",
+            "8.8.4.4",
+            "1.1.1.1",
+            "1.0.0.1",
+            "9.9.9.9",
+            "149.112.112.112"
+          ],
+          "type": "field",
+          "balancerTag": "ru_entry"
+        },
+        {
+          "port": "443",
+          "type": "field",
+          "network": "udp",
+          "outboundTag": "block"
         },
         {
           "domain": [
@@ -21506,10 +20273,6 @@
         {
           "type": "field",
           "network": "tcp,udp",
-          "inboundTag": [
-            "socks",
-            "http"
-          ],
           "balancerTag": "ru_entry"
         }
       ],
@@ -21534,7 +20297,7 @@
         }
       ],
       "domainMatcher": "hybrid",
-      "domainStrategy": "IPIfNonMatch"
+      "domainStrategy": "AsIs"
     },
     "inbounds": [
       {
@@ -21584,7 +20347,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-003c-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-003c-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -21620,7 +20383,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-003c-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-003c-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -21656,7 +20419,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-003c-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-003c-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -21688,11 +20451,11 @@
         "settings": {
           "vnext": [
             {
-              "address": "api-v2-sync.cfd",
+              "address": "pawsone.live",
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-003c-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-003c-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -21701,78 +20464,23 @@
           ]
         },
         "streamSettings": {
-          "network": "ws",
-          "wsSettings": {
-            "path": "/catalog/updates/feed",
-            "headers": {
-              "Host": "api-v2-sync.cfd"
+          "network": "xhttp",
+          "xhttpSettings": {
+            "mode": "packet-up",
+            "host": "pawsone.live",
+            "path": "/shop/metrics/report",
+            "extra": {
+              "mode": "packet-up",
+              "path": "/shop/metrics/report"
             }
           },
           "security": "tls",
           "tlsSettings": {
-            "serverName": "api-v2-sync.cfd",
+            "serverName": "pawsone.live",
             "fingerprint": "edge",
             "alpn": [
-              "http/1.1"
+              "h2"
             ]
-          }
-        }
-      },
-      {
-        "tag": "proxy-5",
-        "protocol": "vless",
-        "settings": {
-          "vnext": [
-            {
-              "address": "gluecon.absolutegamehub.com",
-              "port": 443,
-              "users": [
-                {
-                  "id": "53b4f33c-ae1d-003c-be3d-fbb7adb4bfcf",
-                  "encryption": "none",
-                  "flow": "xtls-rprx-vision"
-                }
-              ]
-            }
-          ]
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "tcpSettings": {},
-          "security": "reality",
-          "realitySettings": {
-            "serverName": "gluecon.absolutegamehub.com",
-            "publicKey": "b0KCKrAf4zYWdkbv_DpbseMEDu_uz20rGUDtJO9qq1c",
-            "fingerprint": "edge"
-          }
-        }
-      },
-      {
-        "tag": "proxy-6",
-        "protocol": "vless",
-        "settings": {
-          "vnext": [
-            {
-              "address": "omega.absolutegamehub.com",
-              "port": 443,
-              "users": [
-                {
-                  "id": "53b4f33c-ae1d-003c-be3d-fbb7adb4bfcf",
-                  "encryption": "none",
-                  "flow": "xtls-rprx-vision"
-                }
-              ]
-            }
-          ]
-        },
-        "streamSettings": {
-          "network": "tcp",
-          "tcpSettings": {},
-          "security": "reality",
-          "realitySettings": {
-            "serverName": "omega.absolutegamehub.com",
-            "publicKey": "7Qk5eC2cFVhhl1gxr1HihO-aSUpI-ztL8_jPHl8WLyk",
-            "fingerprint": "edge"
           }
         }
       },
@@ -21780,6 +20488,10 @@
         "tag": "direct",
         "protocol": "freedom",
         "settings": {}
+      },
+      {
+        "tag": "dns-out",
+        "protocol": "dns"
       },
       {
         "tag": "block",
@@ -21795,355 +20507,16 @@
       "enableConcurrency": true
     },
     "remarks": "🏳️🇸🇪 Швеция",
-    "meta": {}
+    "meta": {
+      "serverDescription": "ð Ð¢Ð¾Ð»ÑÐºÐ¾ Ð¿ÑÐ¸ Ð±ÐµÐ»ÑÑ ÑÐ¿Ð¸ÑÐºÐ°Ñ ð"
+    }
   },
   {
     "dns": {
-      "hosts": {
-        "dns.quad9.net": [
-          "9.9.9.9",
-          "149.112.112.112"
-        ],
-        "dns.cloudflare.com": [
-          "1.1.1.1",
-          "1.0.0.1"
-        ],
-        "common.dot.dns.yandex.net": [
-          "77.88.8.8",
-          "77.88.8.1"
-        ],
-        "unfiltered.adguard-dns.com": [
-          "94.140.14.140",
-          "94.140.14.141"
-        ]
-      },
       "servers": [
-        {
-          "address": "https://dns.cloudflare.com/dns-query",
-          "timeoutMs": 5000,
-          "queryStrategy": "UseIPv4"
-        },
-        {
-          "address": "https://dns.quad9.net/dns-query",
-          "timeoutMs": 5000,
-          "queryStrategy": "UseIPv4"
-        },
-        {
-          "address": "https://unfiltered.adguard-dns.com/dns-query",
-          "timeoutMs": 5000,
-          "queryStrategy": "UseIPv4"
-        },
-        {
-          "address": "https://common.dot.dns.yandex.net/dns-query",
-          "domains": [
-            "regexp:.*\\.ru$",
-            "regexp:.*\\.su$",
-            "regexp:.*\\.by$",
-            "regexp:.*\\.xn--p1ai$",
-            "domain:max.ru",
-            "domain:aif.ru",
-            "domain:aeroflot.ru",
-            "domain:avito.ru",
-            "domain:burgerkingrus.ru",
-            "domain:dellin.ru",
-            "domain:drive2.ru",
-            "domain:flypobeda.ru",
-            "domain:forbes.ru",
-            "domain:gazeta.ru",
-            "domain:gazprombank.ru",
-            "domain:gismeteo.ru",
-            "domain:hh.ru",
-            "domain:kontur.ru",
-            "domain:kontur.host",
-            "domain:kp.ru",
-            "domain:kuper.ru",
-            "domain:lenta.ru",
-            "domain:megamarket.ru",
-            "domain:megamarket.tech",
-            "domain:moex.com",
-            "domain:motivtelecom.ru",
-            "domain:ozonusercontent.com",
-            "domain:ozonapis.com",
-            "domain:pervye.ru",
-            "domain:psbank.ru",
-            "domain:rambler.ru",
-            "domain:rambler-co.ru",
-            "domain:rbc.ru",
-            "domain:reg.ru",
-            "domain:rg.ru",
-            "domain:ria.ru",
-            "domain:ruwiki.ru",
-            "domain:rustore.ru",
-            "domain:sirena-travel.ru",
-            "domain:sravni.ru",
-            "domain:t-j.ru",
-            "domain:tank-online.com",
-            "domain:taximaxim.ru",
-            "domain:tbank-online.com",
-            "domain:tildaapi.com",
-            "domain:tns-counter.ru",
-            "domain:tutu.ru",
-            "domain:vkvideo.ru",
-            "domain:ya.ru",
-            "domain:yastatic.net",
-            "domain:yandexcloud.net",
-            "domain:go.yandex",
-            "domain:ru.ruwiki.ru",
-            "domain:xn--90acagbhgpca7c8c7f.xn--p1ai",
-            "domain:xn--80ajghhoc2aj1c8b.xn--p1ai",
-            "domain:xn--90aivcdt6dxbc.xn--p1ai",
-            "domain:xn--b1aew.xn--p1ai",
-            "domain:api.oneme.ru",
-            "domain:fd.oneme.ru",
-            "domain:i.oneme.ru",
-            "domain:miniapps.max.ru",
-            "domain:sdk-api.apptracer.ru",
-            "domain:st.max.ru",
-            "domain:tracker-api.vk-analytics.ru",
-            "domain:whitei.net",
-            "domain:wbbasket.ru",
-            "domain:wbstatic.net",
-            "domain:wbcontent.net",
-            "domain:wbx-content.ru",
-            "domain:paywb.com",
-            "domain:2gis.io",
-            "domain:avito.st",
-            "domain:yastat.net",
-            "domain:naydex.net",
-            "domain:vk-cdn.net",
-            "domain:vk-cdn.me",
-            "domain:userapi.com",
-            "domain:vkuservideo.net",
-            "domain:vkuservideo.ru",
-            "domain:vkuseraudio.net",
-            "domain:vkuser.net",
-            "domain:mycdn.me",
-            "domain:imgsmail.ru",
-            "domain:mail.rambler.ru",
-            "domain:more.tv",
-            "domain:mos.ru",
-            "domain:www.gismeteo.ru",
-            "domain:st-ok-pts.cdn-vk.ru",
-            "domain:st-ok.cdn-vk.ru",
-            "domain:ozon.by",
-            "domain:ozon.com",
-            "domain:ozon.com.by",
-            "domain:ozon.com.kz",
-            "domain:ozon.kz",
-            "domain:ozon.tm",
-            "domain:ozonru.me",
-            "domain:geobasket.ru",
-            "domain:rwb.ru",
-            "domain:wb-basket.ru",
-            "domain:wbpay.ru",
-            "domain:wibes.ru",
-            "domain:stbid.ru",
-            "domain:1c-bitrix.ru",
-            "domain:1c.ru",
-            "domain:1cfresh.com",
-            "domain:1cloud.ru",
-            "domain:1internet.tv",
-            "domain:300.ya.ru",
-            "domain:47news.ru",
-            "domain:4meeting.me",
-            "domain:5ka.ru",
-            "domain:5post.market",
-            "domain:8ofpsm7zqu.a.trbcdn.net",
-            "domain:a.auth-nsdi.ru",
-            "domain:a.res-nsdi.ru",
-            "domain:abr.ru",
-            "domain:aclub.ru",
-            "domain:adriver.ru",
-            "domain:gov.ru",
-            "domain:alformacap.com",
-            "domain:alformacapital.com",
-            "domain:auth-nsdi.ru",
-            "domain:auto.ru",
-            "domain:av.ru",
-            "domain:b.auth-nsdi.ru",
-            "domain:b.res-nsdi.ru",
-            "domain:baltbank.ru",
-            "domain:banka-ui.dev",
-            "domain:banki.ru",
-            "domain:bankline.ru",
-            "domain:flocktory.com",
-            "domain:beta-bank.com",
-            "domain:bitrix24.ru",
-            "domain:boosty.to",
-            "domain:bronevik.com",
-            "domain:cdn-tinkoff.ru",
-            "domain:oversecure.org",
-            "domain:uxfeedback.ru",
-            "domain:serverstats.ru",
-            "domain:cdnsix.vk-com.ru",
-            "domain:speedstream.ru",
-            "domain:chizhik.club",
-            "domain:citydrive.ru",
-            "domain:clstorage.net",
-            "domain:yadro.ru",
-            "domain:credistory.ru",
-            "domain:csat.ru",
-            "domain:cscampus.ru",
-            "domain:d5de4k0ri8jba7ucdbt6.apigw.yandexcloud.net",
-            "domain:dbo-dengi.online",
-            "domain:dixy.ru",
-            "domain:dnevnik.ru",
-            "domain:dns-shop.ru",
-            "domain:dodopizza.ru",
-            "domain:dom.ru",
-            "domain:domclick.ru",
-            "domain:donationalerts.com",
-            "domain:drweb.ru",
-            "domain:e5.ru",
-            "domain:edadeal.io",
-            "domain:edadeal.ru",
-            "domain:targetads.io",
-            "domain:fastvps.ru",
-            "domain:fb-cdn.premier.one",
-            "domain:finuslugi.ru",
-            "domain:fivepost.ru",
-            "domain:fix-price.com",
-            "domain:gazprombank.tech",
-            "domain:gazprompay.ru",
-            "domain:get4click.ru",
-            "domain:gorodpay.ru",
-            "domain:gpb.ru",
-            "domain:gpbmobile.ru",
-            "domain:gpmdi.ru",
-            "domain:idx5.ru",
-            "domain:investalfabank.com",
-            "domain:iz.ru",
-            "domain:jivo.ru",
-            "domain:jivochat.com",
-            "domain:jivosite.com",
-            "domain:jsons.injector.3ebra.net",
-            "domain:jua5fcnytm.a.trbcdn.net",
-            "domain:jx5.ru",
-            "domain:kaspersky.com",
-            "domain:kaspersky.ru",
-            "domain:kazanexpress.ru",
-            "domain:kommersant.ru",
-            "domain:krasyar.ru",
-            "domain:krd.ru",
-            "domain:lenta.com",
-            "domain:lmru.tech",
-            "domain:magnit-ru.injector.3ebra.net",
-            "domain:magnit.ru",
-            "domain:tinkoff.ru",
-            "domain:memealerts.com",
-            "domain:mirpayonline.ru",
-            "domain:miya-news.online",
-            "domain:mm.ru",
-            "domain:mnogolososya.ru",
-            "domain:myapelsin.ru",
-            "domain:mymts.ru",
-            "domain:netmonet.co",
-            "domain:okko.sport",
-            "domain:okko.tv",
-            "domain:okolo.app",
-            "domain:oneme.ru",
-            "domain:perekrestok.ru",
-            "domain:rutubelist.ru",
-            "domain:pochta.ru",
-            "domain:psblog.ru",
-            "domain:adhigh.net",
-            "domain:qms.ru",
-            "domain:skcrtxr.com",
-            "domain:receive-sentry.lmru.tech",
-            "domain:res-nsdi.ru",
-            "domain:rostelecom.ru",
-            "domain:rshb.ru",
-            "domain:rt.ru",
-            "domain:rtbcdn.ru",
-            "domain:russiacalling.com",
-            "domain:rzd-bonus.ru",
-            "domain:sbermarket.ru",
-            "domain:sbermegamarket.ru",
-            "domain:sbermobile.ru",
-            "domain:sbpgpb.ru",
-            "domain:servicepipe.ru",
-            "domain:sistema-capital.com",
-            "domain:spvb.ru",
-            "domain:statad.ru",
-            "domain:stats.vk-portal.net",
-            "domain:svoy.academy",
-            "domain:tamtam.chat",
-            "domain:taxsee.com",
-            "domain:timeweb.cloud",
-            "domain:timeweb.com",
-            "domain:tips.tips",
-            "domain:tnt-online.ru",
-            "domain:tochka-tech.com",
-            "domain:tochka.com",
-            "domain:topdelivery.ru",
-            "domain:trbcdn.net",
-            "domain:tsx.x5static.net",
-            "domain:tu-tu.ru",
-            "domain:usedesk.ru",
-            "domain:vgtrk.ru",
-            "domain:victoria-group.ru",
-            "domain:volnamobile.ru",
-            "domain:wcm.weborama-tech.ru",
-            "domain:web-static.mindbox.ru",
-            "domain:whoosh.bike",
-            "domain:cbonds.ru",
-            "domain:wink.ru",
-            "domain:ws-api.oneme.ru",
-            "domain:vulpine.email",
-            "domain:cikrf.ru",
-            "domain:magnit.com",
-            "domain:x5.tech",
-            "domain:yota.ru",
-            "domain:youla-web-static.mrgcdn.ru",
-            "domain:youla.io",
-            "domain:youla.ru",
-            "domain:zentotem.net",
-            "domain:xn----7sb7akeedqd.xn--p1ai",
-            "domain:xn--80aacoonefzg3am8b1fsb.xn--p1ai",
-            "domain:xn--90ab2c.xn--p1ai",
-            "domain:xn--90aifd0aza.site",
-            "max.ru",
-            "full:go.yandex",
-            "full:ru.ruwiki.ru",
-            "full:st-ok-pts.cdn-vk.ru",
-            "full:st-ok.cdn-vk.ru",
-            "regexp:^(.+\\.)?mail\\.ru$",
-            "regexp:^(.+\\.)?yandex\\.(aero|az|by|cloud|co\\.il|com(\\.am|\\.ge|\\.ru|\\.tr|\\.ua)?|de|ee|eu|fi|fr|jobs|kg|kz|lt|lv|md|net|org|pl|ru|st|sx|tj|tm|tr|ua|uz)$",
-            "regexp:^(.+\\.)?vk\\.(com|ru)$",
-            "regexp:^(.+\\.)?ok(cdn)?\\.ru$",
-            "regexp:^(.+\\.)?2gis\\.(ae|am|az|by|com(\\.cy)?|cz|ge|kg|kz|ru|tj|ua|uz)$",
-            "regexp:^(.+\\.)?vtb\\.ru$",
-            "regexp:^(.+\\.)?rzd\\.ru$",
-            "regexp:^(.+\\.)?gosuslugi\\.ru$",
-            "regexp:^(.+\\.)?ozon(e)?\\.ru$",
-            "regexp:^(.+\\.)?wb\\.ru$",
-            "regexp:^(.+\\.)?wildberries\\.ru$",
-            "regexp:^(.+\\.)?kinopoisk\\.ru$",
-            "regexp:^(.+\\.)?alfa.*\\.ru$",
-            "regexp:^(.+\\.)?t(2|ele2)\\.ru$",
-            "regexp:^(.+\\.)?lemanapro\\.ru$",
-            "regexp:^(.+\\.)?rutube\\.ru$",
-            "regexp:^(.+\\.)?mts.*\\.ru$",
-            "regexp:^(.+\\.)?dzen.*\\.ru$",
-            "regexp:^(.+\\.)?x5.*\\.ru$",
-            "regexp:^(.+\\.)?beeline\\.ru$",
-            "regexp:^(.+\\.)?megafon\\.ru$",
-            "regexp:^alfa(-?[a-z]+)?\\.(ru|com|biz|st)$",
-            "regexp:^api\\.(a\\.mts|avito|expf|max|mindbox)\\.ru$",
-            "regexp:^vtb(-?[a-z0-9]+)?\\.(ru|com|in|digital|site|bank\\.in|fut\\.ru|corp\\.ru|promo)$",
-            "regexp:^[0-9]+\\.mc\\.yandex\\.ru$",
-            "regexp:^[0-9]{2}\\.img\\.avito\\.st$",
-            "regexp:^sun[0-9]+(-[0-9]+)?\\.userapi\\.com$",
-            "regexp:^sso-app[0-9]+\\.vtb\\.ru$"
-          ],
-          "timeoutMs": 5000,
-          "serveStale": true,
-          "disableCache": false,
-          "skipFallback": false,
-          "queryStrategy": "UseIPv4",
-          "serveExpiredTTL": 43200,
-          "disableFallbackIfMatch": true
-        }
+        "https://8.8.8.8/dns-query",
+        "https://1.1.1.1/dns-query",
+        "https://9.9.9.9/dns-query"
       ],
       "queryStrategy": "UseIPv4"
     },
@@ -22155,6 +20528,30 @@
             "bittorrent"
           ],
           "outboundTag": "direct"
+        },
+        {
+          "port": "53",
+          "type": "field",
+          "network": "tcp,udp",
+          "outboundTag": "dns-out"
+        },
+        {
+          "ip": [
+            "8.8.8.8",
+            "8.8.4.4",
+            "1.1.1.1",
+            "1.0.0.1",
+            "9.9.9.9",
+            "149.112.112.112"
+          ],
+          "type": "field",
+          "balancerTag": "ru_entry"
+        },
+        {
+          "port": "443",
+          "type": "field",
+          "network": "udp",
+          "outboundTag": "block"
         },
         {
           "domain": [
@@ -22495,10 +20892,6 @@
         {
           "type": "field",
           "network": "tcp,udp",
-          "inboundTag": [
-            "socks",
-            "http"
-          ],
           "balancerTag": "ru_entry"
         }
       ],
@@ -22523,7 +20916,7 @@
         }
       ],
       "domainMatcher": "hybrid",
-      "domainStrategy": "IPIfNonMatch"
+      "domainStrategy": "AsIs"
     },
     "inbounds": [
       {
@@ -22573,7 +20966,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0032-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0032-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -22602,7 +20995,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0032-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0032-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -22635,7 +21028,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0032-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0032-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -22668,7 +21061,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0032-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0032-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -22701,7 +21094,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0032-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0032-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": ""
                 }
@@ -22734,7 +21127,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0032-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0032-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -22763,7 +21156,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0032-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0032-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -22792,7 +21185,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0032-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0032-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -22821,7 +21214,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0032-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0032-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -22850,7 +21243,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0032-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0032-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -22879,7 +21272,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0032-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0032-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -22908,7 +21301,7 @@
               "port": 443,
               "users": [
                 {
-                  "id": "53b4f33c-ae1d-0032-be3d-fbb7adb4bfcf",
+                  "id": "76b764f1-81c6-0032-9ad3-e0852d7133bf",
                   "encryption": "none",
                   "flow": "xtls-rprx-vision"
                 }
@@ -22928,9 +21321,100 @@
         }
       },
       {
+        "tag": "proxy-13",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "barryton.absolutegamehub.com",
+              "port": 443,
+              "users": [
+                {
+                  "id": "76b764f1-81c6-0032-9ad3-e0852d7133bf",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "tcpSettings": {},
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "barryton.absolutegamehub.com",
+            "publicKey": "LsZy-JL2YvJ6ItDX9zy8llgpf1AgJN4fA_fyF6wZnkw",
+            "fingerprint": "edge"
+          }
+        }
+      },
+      {
+        "tag": "proxy-14",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "kommy.absolutegamehub.com",
+              "port": 443,
+              "users": [
+                {
+                  "id": "76b764f1-81c6-0032-9ad3-e0852d7133bf",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "tcpSettings": {},
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "kommy.absolutegamehub.com",
+            "publicKey": "uY2fZYtrzFj1-riaWoLNJoEZG7D7dMWGmCZoQWjnXlQ",
+            "fingerprint": "edge"
+          }
+        }
+      },
+      {
+        "tag": "proxy-15",
+        "protocol": "vless",
+        "settings": {
+          "vnext": [
+            {
+              "address": "vagon.absolutegamehub.com",
+              "port": 443,
+              "users": [
+                {
+                  "id": "76b764f1-81c6-0032-9ad3-e0852d7133bf",
+                  "encryption": "none",
+                  "flow": "xtls-rprx-vision"
+                }
+              ]
+            }
+          ]
+        },
+        "streamSettings": {
+          "network": "tcp",
+          "tcpSettings": {},
+          "security": "reality",
+          "realitySettings": {
+            "serverName": "vagon.absolutegamehub.com",
+            "publicKey": "9kfD5WfsZoo7CmtbReN9IqsQY12OX6Q7Exzfwo7pWmI",
+            "fingerprint": "edge"
+          }
+        }
+      },
+      {
         "tag": "direct",
         "protocol": "freedom",
         "settings": {}
+      },
+      {
+        "tag": "dns-out",
+        "protocol": "dns"
       },
       {
         "tag": "block",
@@ -22946,7 +21430,9 @@
       "enableConcurrency": true
     },
     "remarks": "🏳️🇺🇸 США",
-    "meta": {}
+    "meta": {
+      "serverDescription": "ð Ð¢Ð¾Ð»ÑÐºÐ¾ Ð¿ÑÐ¸ Ð±ÐµÐ»ÑÑ ÑÐ¿Ð¸ÑÐºÐ°Ñ ð"
+    }
   },
   {
     "dns": {
