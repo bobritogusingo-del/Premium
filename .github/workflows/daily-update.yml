@@ -41,6 +41,38 @@ jobs:
           SOURCE_3: ${{ secrets.SOURCE_3 }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python3 scripts/update.py --dry-run
+      - name: Test alternate stable Gemini model
+        if: always()
+        timeout-minutes: 2
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os,json,re,urllib.request,urllib.error,urllib.parse
+          key=os.environ.get("GEMINI_API_KEY")
+          if not key: print("Gemini fallback: key missing"); raise SystemExit(1)
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,*a,**k): return None
+          client=urllib.request.build_opener(NoRedirect())
+          root="https://generativelanguage.googleapis.com/v1beta/"
+          def request(path,body=None):
+              req=urllib.request.Request(root+path,data=None if body is None else json.dumps(body).encode(),headers={"x-goog-api-key":key,"Content-Type":"application/json"})
+              with client.open(req,timeout=25) as r: return json.loads(r.read(2*1024*1024))
+          try:
+              models=request("models?pageSize=100")
+              available=[m["name"] for m in models.get("models",[]) if re.fullmatch(r"models/gemini-[0-9]+(?:\.[0-9]+)?-flash(?:-lite)?",m.get("name","")) and m["name"]!="models/gemini-3.8-flash" and "generateContent" in m.get("supportedGenerationMethods",[])]
+              if not available: print("Gemini fallback: no alternative stable model"); raise SystemExit(1)
+              model=sorted(available,key=lambda s:(s.endswith("-lite"),tuple(map(int,re.findall(r"\d+",s)))),reverse=True)[0]
+              print("Gemini fallback model:",model)
+              response=request(model+":generateContent",{"contents":[{"parts":[{"text":"Return JSON only: {\"ok\":true}."}]}],"generationConfig":{"responseMimeType":"application/json","maxOutputTokens":128}})
+              parts=response.get("candidates",[{}])[0].get("content",{}).get("parts",[])
+              assert any(json.loads(p["text"])=={"ok":True} for p in parts if "text" in p and not p.get("thought"))
+              print("Gemini fallback: synthetic generation passed")
+          except urllib.error.HTTPError as e:
+              print("Gemini fallback: HTTP",e.code); raise SystemExit(1)
+          except Exception as e:
+              print("Gemini fallback:",type(e).__name__); raise SystemExit(1)
+          PY
   publish:
     # Gate: leave this job disabled until all real-source and Gemini checks
     # pass and the initial controlled dry-run confirms completeness.

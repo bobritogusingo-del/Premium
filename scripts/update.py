@@ -10,6 +10,15 @@ SOURCES = ("SOURCE_1", "SOURCE_2", "SOURCE_3")
 AUTO = "🇪🇺🌐Auto Locate"
 MAX_BODY = 16 * 1024 * 1024
 class Reject(ValueError): pass
+
+def safe_reason(e):
+    allowed = ["unsafe redirect","invalid HTTPS endpoint","response too large","unreachable","nested export too deep","empty response","unknown JSON wrapper","paginated/incomplete export","declared count mismatch","empty list","mixed/unknown list","unknown format","malformed VLESS link","not VLESS","missing VLESS endpoint","invalid endpoint","missing user identifier","profile without VLESS nodes","missing routing outbound","missing routing balancer","missing balancer fallback","empty/unresolved selector","missing chained outbound","missing loopback target","invalid profile name","missing outbounds","invalid outbound tag","duplicate outbound tag","missing technical structure","Auto Locate not first","duplicate profile name","unstable/incomplete snapshot","VLESS link-only export has no full technical profile","duplicate source profile identity","no stable flash","no classification response","invalid source map","invalid map fields","invalid prior count","invalid deletion policy","new name or technical identity conflicts; publication stopped","unmanaged profile lost","main Auto balancer missing","unsupported selector shape","removed node used by auxiliary balancer","removed node used by route","removed node used by chain","new chained node requires mapping","new tag conflicts","explicit output directory required"]
+    if isinstance(e, Reject) and str(e) in allowed:
+        return str(e)
+    if isinstance(e, URLError):
+        return "network timeout" if isinstance(e.reason,TimeoutError) else type(e.reason).__name__
+    return type(e).__name__
+
 class HTTPSRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         if urlsplit(newurl).scheme != "https":
@@ -340,7 +349,7 @@ def main(argv=None):
                 print(f"{src}: missing; preserve"); continue
             try: snapshots[src]=source_snapshot(os.environ[src])
             except HTTPError as e: print(f"{src}: HTTP {e.code}; preserve")
-            except Exception as e: print(f"{src}: {type(e).__name__}; preserve")
+            except Exception as e: print(f"{src}: {safe_reason(e)}; preserve")
         result,newmap,reports=plan(current,state,snapshots,Gemini(os.getenv("GEMINI_API_KEY","")))
         for src,report in reports.items(): print(src+": "+report)
         print(f"profiles before={len(current)}, after={len(result)}; changed={result!=current}")
@@ -355,6 +364,6 @@ def main(argv=None):
         else: raise Reject("explicit output directory required")
         return 0 if len(snapshots)==len(SOURCES) else 2
     except Exception as e:
-        print(f"Validation stopped publication: {type(e).__name__}",file=sys.stderr)
+        print(f"Validation stopped publication: {safe_reason(e)}",file=sys.stderr)
         return 1
 if __name__=="__main__": raise SystemExit(main())
