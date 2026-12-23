@@ -1,16 +1,6 @@
 name: Premium daily update
+# Automatic triggers paused at owner request; manual dry-run only.
 on:
-  push:
-    branches:
-      - dot/premium-automation-draft-20261223
-    paths:
-      - scripts/**
-      - tests/**
-      - requirements.txt
-      - source-map.json
-      - .github/workflows/daily-update.yml
-  schedule:
-    - cron: '0 3 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -25,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   dry-run:
-    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.dry_run)
+    if: github.event_name == 'workflow_dispatch' && inputs.dry_run
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
