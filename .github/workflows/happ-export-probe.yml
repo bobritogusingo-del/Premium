@@ -79,6 +79,18 @@ jobs:
           import -window "$window" -resize '840x900>' -quality 70 "$ROOT/imported.jpg"
           base64 -w 12000 "$ROOT/imported.jpg" | sed 's/^/SYNTHETIC_IMPORTED_IMAGE:/'
           tesseract "$ROOT/imported.jpg" stdout --psm 11 2>/dev/null || true
+          # Inspect documented UI menus for an authorized export route.
+          xdotool mousemove --window "$window" 482 146 click 1
+          sleep 2
+          import -window root -resize '1000x800>' -quality 72 "$ROOT/submenu.jpg"
+          base64 -w 12000 "$ROOT/submenu.jpg" | sed 's/^/SYNTHETIC_MENU_IMAGE:/'
+          tesseract "$ROOT/submenu.jpg" stdout --psm 11 2>/dev/null || true
+          xdotool key Escape
+          xdotool mousemove --window "$window" 480 195 click 1
+          sleep 2
+          import -window root -resize '1000x800>' -quality 72 "$ROOT/rowmenu.jpg"
+          base64 -w 12000 "$ROOT/rowmenu.jpg" | sed 's/^/SYNTHETIC_ROW_IMAGE:/'
+          tesseract "$ROOT/rowmenu.jpg" stdout --psm 11 2>/dev/null || true
           echo "Synthetic-only test complete; no live subscriptions imported"
           SH
           xvfb-run -a -s '-screen 0 1280x900x24' dbus-run-session -- bash probe.sh
