@@ -1,6 +1,6 @@
 """Conservative Premium updater; no source data or credentials in logs."""
 from __future__ import annotations
-import argparse, base64, copy, hashlib, json, os, re, sys, time
+import argparse, base64, copy, hashlib, ipaddress, json, os, re, sys, time
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 from urllib.request import Request, build_opener, HTTPRedirectHandler
@@ -12,7 +12,7 @@ MAX_BODY = 16 * 1024 * 1024
 class Reject(ValueError): pass
 
 def safe_reason(e):
-    allowed = ["unsafe redirect","invalid HTTPS endpoint","response too large","unreachable","nested export too deep","empty response","unknown JSON wrapper","paginated/incomplete export","declared count mismatch","empty list","mixed/unknown list","unknown format","malformed VLESS link","not VLESS","missing VLESS endpoint","invalid endpoint","missing user identifier","profile without VLESS nodes","missing routing outbound","missing routing balancer","missing balancer fallback","empty/unresolved selector","missing chained outbound","missing loopback target","invalid profile name","missing outbounds","invalid outbound tag","duplicate outbound tag","missing technical structure","Auto Locate not first","duplicate profile name","unstable/incomplete snapshot","VLESS link-only export has no full technical profile","duplicate source profile identity","no stable flash","no classification response","invalid source map","invalid map fields","invalid prior count","invalid deletion policy","new name or technical identity conflicts; publication stopped","unmanaged profile lost","main Auto balancer missing","unsupported selector shape","removed node used by auxiliary balancer","removed node used by route","removed node used by chain","new chained node requires mapping","new tag conflicts","explicit output directory required"]
+    allowed = ["unsafe redirect","invalid HTTPS endpoint","response too large","unreachable","nested export too deep","empty response","unknown JSON wrapper","paginated/incomplete export","declared count mismatch","empty list","mixed/unknown list","unknown format","malformed VLESS link","not VLESS","missing VLESS endpoint","invalid endpoint","missing user identifier","profile without VLESS nodes","missing routing outbound","missing routing balancer","missing balancer fallback","empty/unresolved selector","missing chained outbound","missing loopback target","invalid profile name","missing outbounds","invalid outbound tag","duplicate outbound tag","missing technical structure","Auto Locate not first","duplicate profile name","unstable/incomplete snapshot","VLESS link-only export has no full technical profile","duplicate source profile identity","placeholder or non-routable source endpoint","no stable flash","no classification response","invalid source map","invalid map fields","invalid prior count","invalid deletion policy","new name or technical identity conflicts; publication stopped","unmanaged profile lost","main Auto balancer missing","unsupported selector shape","removed node used by auxiliary balancer","removed node used by route","removed node used by chain","new chained node requires mapping","new tag conflicts","explicit output directory required"]
     if isinstance(e, Reject) and str(e) in allowed:
         return str(e)
     if isinstance(e, URLError):
@@ -149,6 +149,18 @@ def source_snapshot(url):
     b=parse_export(get(url, headers))
     if digest(a)!=digest(b): raise Reject("unstable/incomplete snapshot")
     if any(p.get("link_only") for p in a): raise Reject("VLESS link-only export has no full technical profile")
+    # A placeholder subscription is not a valid complete source snapshot.
+    # Do not let a response containing message-only dummy endpoints acquire ownership.
+    for p in a:
+        for node in vless_nodes(p):
+            for entry in node["settings"]["vnext"]:
+                host=entry["address"].strip()
+                if host.lower() in {"localhost", "localhost."}:
+                    raise Reject("placeholder or non-routable source endpoint")
+                try: ip=ipaddress.ip_address(host)
+                except ValueError: continue
+                if ip.is_unspecified or ip.is_loopback:
+                    raise Reject("placeholder or non-routable source endpoint")
     # A provider may return repeated byte-equivalent profiles. Collapse only
     # identical complete canonical objects, not distinct routing or names that
     # share the same technical identity; those remain unsafe to assign.
