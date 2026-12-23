@@ -54,6 +54,31 @@ jobs:
           xdotool getwindowgeometry "$window"
           import -window "$window" -resize '840x900>' -quality 70 "$ROOT/window.jpg"
           base64 -w 12000 "$ROOT/window.jpg" | sed 's/^/SYNTHETIC_UI_IMAGE:/'
-          echo "Synthetic-only UI inspection complete; no live subscriptions imported"
+          if ! tesseract "$ROOT/initial.png" stdout --psm 11 2>/dev/null | grep -iq 'Insert'; then
+            echo "Unexpected first-run UI"; exit 1
+          fi
+          # Local synthetic HTTP service: no credentials or live VPN endpoints.
+          mkdir -p "$ROOT/fixture"
+          python3 - <<'PY'
+          import json,pathlib
+          profiles=[]
+          for name,n in (("DOT TEST ALPHA",1),("DOT TEST BRAVO",2)):
+              profiles.append({"remarks":name,"inbounds":[{"tag":"socks","port":10808,"listen":"127.0.0.1","protocol":"socks","settings":{"udp":True}}],"outbounds":[{"tag":"proxy","protocol":"vless","settings":{"vnext":[{"address":"example.invalid","port":443,"users":[{"id":f"00000000-0000-4000-8000-00000000000{n}","encryption":"none"}]}]},"streamSettings":{"network":"tcp","security":"none"}},{"tag":"direct","protocol":"freedom"},{"tag":"block","protocol":"blackhole"}],"routing":{"rules":[]}})
+          pathlib.Path("fixture/sub").write_text(json.dumps(profiles))
+          PY
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$ROOT/fixture" > "$ROOT/fixture.log" 2>&1 &
+          fixture_pid=$!
+          trap 'kill "$app_pid" "$fixture_pid" 2>/dev/null || true' EXIT
+          xdotool windowfocus "$window"
+          xdotool mousemove --window "$window" 500 306 click 1
+          xdotool type --clearmodifiers 'http://127.0.0.1:8765/sub'
+          xdotool mousemove --window "$window" 500 356 click 1
+          sleep 10
+          echo "Synthetic server request count:"
+          grep -c 'GET /sub ' "$ROOT/fixture.log" || true
+          import -window "$window" -resize '840x900>' -quality 70 "$ROOT/imported.jpg"
+          base64 -w 12000 "$ROOT/imported.jpg" | sed 's/^/SYNTHETIC_IMPORTED_IMAGE:/'
+          tesseract "$ROOT/imported.jpg" stdout --psm 11 2>/dev/null || true
+          echo "Synthetic-only test complete; no live subscriptions imported"
           SH
           xvfb-run -a -s '-screen 0 1280x900x24' dbus-run-session -- bash probe.sh
