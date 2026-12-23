@@ -1,0 +1,85 @@
+name: Premium source count diagnostics
+on:
+  push:
+    branches:
+      - dot/premium-automation-draft-20261223
+    paths:
+      - .github/workflows/source-count-diagnostics.yml
+permissions:
+  contents: read
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Count source profiles and nested nodes without exposing credentials
+        env:
+          SOURCE_1: ${{ secrets.SOURCE_1 }}
+          SOURCE_2: ${{ secrets.SOURCE_2 }}
+        run: |
+          python3 - <<'PY'
+          import os,json,base64,hashlib,collections,urllib.request,urllib.parse,urllib.error
+          LIMIT=16*1024*1024
+          class SafeRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self,req,fp,code,msg,headers,newurl):
+                  if urllib.parse.urlsplit(newurl).scheme!="https": raise ValueError("unsafe redirect")
+                  return super().redirect_request(req,fp,code,msg,headers,newurl)
+          opener=urllib.request.build_opener(SafeRedirect())
+          def digest(o):
+              return hashlib.sha256(json.dumps(o,sort_keys=True,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+          def decode(raw):
+              t=raw.decode("utf-8-sig").strip()
+              try: return json.loads(t),"JSON"
+              except ValueError: pass
+              if t and all(x.startswith("vless://") for x in t.splitlines() if x.strip()): return t.splitlines(),"VLESS"
+              s="".join(t.split()); raw=base64.b64decode(s+"="*(-len(s)%4),altchars=b"-_",validate=True)
+              t=raw.decode("utf-8-sig").strip()
+              try: return json.loads(t),"Base64 JSON"
+              except ValueError: return t.splitlines(),"Base64 text"
+          def profile_list(o):
+              if isinstance(o,list):return o
+              if isinstance(o,dict):
+                  if isinstance(o.get("outbounds"),list):return [o]
+                  for k in ("profiles","data","servers","configs","subscriptions"):
+                      if isinstance(o.get(k),(list,dict)):return profile_list(o[k])
+              return []
+          def summarize(doc):
+              records=profile_list(doc)
+              profiles=[p for p in records if isinstance(p,dict) and isinstance(p.get("outbounds"),list)]
+              links=[p for p in records if isinstance(p,str) and p.startswith("vless://")]
+              vless=[]
+              counts=[]
+              profile_sets=[]
+              for p in profiles:
+                  nodes=[o for o in p["outbounds"] if isinstance(o,dict) and o.get("protocol")=="vless"]
+                  counts.append(len(nodes))
+                  ids={digest({k:v for k,v in o.items() if k!="tag"}) for o in nodes}
+                  vless.extend(ids); profile_sets.append(digest(sorted(ids)))
+              pagination={}
+              if isinstance(doc,dict):
+                  for k in ("total","total_count","count","page","pages","pageSize","totalPages"):
+                      if type(doc.get(k)) is int:pagination[k]=doc[k]
+                  for k in ("next","nextPageToken","has_more","hasMore"):
+                      if k in doc:pagination[k]=bool(doc[k])
+              return {"top_level_records":len(records),"json_profiles":len(profiles),"vless_links":len(links),"vless_nodes_per_profile":counts,"vless_total_with_repeats":sum(counts),"unique_vless_node_configs":len(set(vless)),"unique_profile_node_sets":len(set(profile_sets)),"distinct_complete_profiles":len({digest(p) for p in profiles}),"pagination":pagination}
+          for src in ("SOURCE_1","SOURCE_2"):
+              url=os.getenv(src,"")
+              if not url: print(src+" missing"); continue
+              for label,ua,accept in (("current","Happ/1.0","application/json,text/plain,*/*"),("standard","Python subscription client","application/json,text/plain,*/*")):
+                  try:
+                      if urllib.parse.urlsplit(url).scheme!="https": raise ValueError("invalid HTTPS endpoint")
+                      req=urllib.request.Request(url,headers={"User-Agent":ua,"Accept":accept})
+                      with opener.open(req,timeout=25) as r:
+                          body=r.read(LIMIT+1)
+                          if len(body)>LIMIT: raise ValueError("too large")
+                          doc,fmt=decode(body)
+                          summary=summarize(doc)
+                          summary["format"]=fmt
+                          summary["has_link_header"]=bool(r.headers.get("Link"))
+                          for h in ("X-Total-Count","X-Total-Pages","X-Page"):
+                              val=r.headers.get(h,"")
+                              if val.isascii() and val.isdecimal():summary[h]=int(val)
+                          print(src+" "+label+": "+json.dumps(summary,ensure_ascii=True,sort_keys=True))
+                  except urllib.error.HTTPError as e: print(src+" "+label+": HTTP "+str(e.code))
+                  except Exception as e: print(src+" "+label+": failed "+type(e).__name__)
+          PY
