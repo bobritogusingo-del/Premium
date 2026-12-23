@@ -24,7 +24,7 @@ jobs:
         run: |
           set -eu
           python3 - <<'PY'
-          import os, json, base64, re, urllib.request, urllib.error, urllib.parse, sys
+          import os, json, base64, re, urllib.request, urllib.error, urllib.parse, sys, time, socket, ssl
           LIMIT = 16 * 1024 * 1024
           class SafeRedirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self, req, fp, code, msg, headers, newurl):
@@ -32,7 +32,7 @@ jobs:
                       raise ValueError("unsafe redirect")
                   return super().redirect_request(req, fp, code, msg, headers, newurl)
           opener = urllib.request.build_opener(SafeRedirect())
-          def req(url, headers=None, data=None, redirect=True):
+          def req_once(url, headers=None, data=None, redirect=True):
               p = urllib.parse.urlsplit(url)
               if p.scheme != "https" or not p.hostname:
                   raise ValueError("invalid HTTPS endpoint")
@@ -48,6 +48,27 @@ jobs:
                   b = f.read(LIMIT+1)
                   if len(b)>LIMIT: raise ValueError("too large")
                   return b
+          
+          def req(url, headers=None, data=None, redirect=True):
+              # Retry only temporary transport or service failures; never retry a 4xx.
+              for attempt in range(3):
+                  try:
+                      return req_once(url,headers,data,redirect)
+                  except urllib.error.HTTPError as e:
+                      if e.code not in (502,503,504) or attempt==2: raise
+                  except (urllib.error.URLError,TimeoutError) as e:
+                      if attempt==2: raise
+                      if isinstance(getattr(e,"reason",None),ssl.SSLCertVerificationError): raise
+                  time.sleep(3*(attempt+1))
+          def detail(e):
+              reason=getattr(e,"reason",e)
+              if isinstance(reason,socket.gaierror): return "DNS resolution error"
+              if isinstance(reason,ssl.SSLCertVerificationError): return "TLS certificate verification error"
+              if isinstance(reason,ssl.SSLError): return "TLS connection error"
+              if isinstance(reason,TimeoutError): return "timeout"
+              if isinstance(reason,ConnectionRefusedError): return "connection refused"
+              if isinstance(reason,ConnectionResetError): return "connection reset"
+              return type(reason).__name__
           
           def identify(b, allow_b64=True):
               s=b.decode("utf-8-sig").strip()
@@ -96,12 +117,13 @@ jobs:
               except urllib.error.HTTPError as e:
                   print(f"{name}: HTTP {e.code}"); ok=False
               except Exception as e:
-                  print(f"{name}: failed ({type(e).__name__})"); ok=False
+                  print(f"{name}: failed ({detail(e)})"); ok=False
           
           key=os.getenv("GEMINI_API_KEY","")
           if not key:
               print("GEMINI_API_KEY: missing or unavailable"); ok=False
           else:
+              phase="models.list"
               try:
                   host="https://generativelanguage.googleapis.com/v1beta/"
                   hdr={"x-goog-api-key":key,"Content-Type":"application/json"}
@@ -120,6 +142,7 @@ jobs:
                   candidates=sorted(set(candidates), key=lambda x: (tuple(int(n) for n in re.findall(r"\d+",x)), not x.endswith("-lite")),reverse=True)
                   model=candidates[0]
                   body=json.dumps({"contents":[{"parts":[{"text":"Return JSON only: {\"ok\":true}. This is a connection test."}]}],"generationConfig":{"responseMimeType":"application/json","maxOutputTokens":128}}).encode()
+                  phase="generateContent "+model
                   response=json.loads(req(host+model+":generateContent",hdr,body,redirect=False))
                   parts=response.get("candidates",[{}])[0].get("content",{}).get("parts",[])
                   valid=any(json.loads(p["text"])=={"ok":True} for p in parts if "text" in p and not p.get("thought"))
@@ -127,8 +150,8 @@ jobs:
                   print("GEMINI: stable "+model+"; generation and JSON response passed")
                   print("GEMINI: one small request accepted; project quota ceiling not exposed by generateContent")
               except urllib.error.HTTPError as e:
-                  print(f"GEMINI: HTTP {e.code}"); ok=False
+                  print(f"GEMINI: {phase}; HTTP {e.code} after bounded retries"); ok=False
               except Exception as e:
-                  print(f"GEMINI: failed ({type(e).__name__})"); ok=False
+                  print(f"GEMINI: {phase}; failed ({detail(e)})"); ok=False
           sys.exit(0 if ok else 1)
           PY
