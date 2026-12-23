@@ -1,0 +1,103 @@
+name: Premium daily update
+on:
+  push:
+    branches:
+      - dot/premium-automation-draft-20261223
+    paths:
+      - scripts/**
+      - tests/**
+      - requirements.txt
+      - source-map.json
+      - .github/workflows/daily-update.yml
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        type: boolean
+        description: Run without writing Sub or source map
+        required: true
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: premium-update
+  cancel-in-progress: false
+jobs:
+  dry-run:
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.dry_run)
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Run unit tests
+        run: PYTHONPATH=scripts python3 -m unittest discover -s tests -v
+      - name: Run safe live dry-run
+        env:
+          SOURCE_1: ${{ secrets.SOURCE_1 }}
+          SOURCE_2: ${{ secrets.SOURCE_2 }}
+          SOURCE_3: ${{ secrets.SOURCE_3 }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 scripts/update.py --dry-run
+  publish:
+    # Gate: leave this job disabled until all real-source and Gemini checks
+    # pass and the initial controlled dry-run confirms completeness.
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Test and publish only verified changes
+        env:
+          SOURCE_1: ${{ secrets.SOURCE_1 }}
+          SOURCE_2: ${{ secrets.SOURCE_2 }}
+          SOURCE_3: ${{ secrets.SOURCE_3 }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          PYTHONPATH=scripts python3 -m unittest discover -s tests -q
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch --quiet origin main
+            git checkout --quiet --detach origin/main
+            base="$(git rev-parse HEAD)"
+            out="$(mktemp -d)"
+            rc=0
+            python3 scripts/update.py --output-dir "$out" || rc=$?
+            if [[ "$rc" != "0" && "$rc" != "2" ]]; then rm -rf "$out"; exit "$rc"; fi
+            test -f "$out/Sub" && test -f "$out/source-map.json"
+            git fetch --quiet origin main
+            if [[ "$(git rev-parse origin/main)" != "$base" ]]; then rm -rf "$out"; continue; fi
+            cp "$out/Sub" Sub
+            cp "$out/source-map.json" source-map.json
+            rm -rf "$out"
+            git add -- Sub source-map.json
+            if git diff --cached --quiet; then echo "No verified changes"; exit "$rc"; fi
+            sub_changed=0
+            if ! git diff --cached --quiet -- Sub; then sub_changed=1; fi
+            git commit -m "Update verified Premium source profiles" >/dev/null
+            if git push --quiet origin HEAD:main; then
+              published="$(git rev-parse HEAD)"
+              git fetch --quiet origin main
+              if [[ "$(git rev-parse origin/main)" != "$published" ]]; then echo "HEAD moved after push; verify manually"; exit 1; fi
+              echo "Published commit $published"
+              if [[ "$sub_changed" = "1" ]]; then
+                python3 scripts/purge_cdn.py
+              fi
+              exit "$rc"
+            fi
+            # A competing HEAD means recompute from fresh state, never force-push.
+            git fetch --quiet origin main
+            if [[ "$(git rev-parse origin/main)" = "$base" ]]; then echo "Push failed without HEAD change"; exit 1; fi
+          done
+          echo "HEAD conflict after bounded retries"
+          exit 1

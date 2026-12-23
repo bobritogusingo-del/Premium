@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "sources": {
+    "SOURCE_1": {
+      "owned": [],
+      "last_count": null,
+      "deletion_enabled": false
+    },
+    "SOURCE_2": {
+      "owned": [],
+      "last_count": null,
+      "deletion_enabled": false
+    },
+    "SOURCE_3": {
+      "owned": [],
+      "last_count": null,
+      "deletion_enabled": false
+    }
+  }
+}
