@@ -1,0 +1,54 @@
+name: Happ official Linux export probe
+on:
+  push:
+    branches:
+      - dot/premium-automation-draft-20261223
+    paths:
+      - .github/workflows/happ-export-probe.yml
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Prepare isolated desktop test without subscription secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb xdotool xclip tesseract-ocr imagemagick dbus-x11 libxcb-cursor0
+          mkdir -p "$RUNNER_TEMP/happ-probe"
+          cd "$RUNNER_TEMP/happ-probe"
+          curl -fLsS --retry 2 --max-time 90 -o Happ.deb https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.linux.x64.deb
+          printf '%s  %s\n' d37d5f4b5206d2fcdaa4bdb23f2d59099407259267c743c0b6a93c87b9a70b4b Happ.deb | sha256sum -c -
+          dpkg-deb -x Happ.deb pkg
+          echo "Official Happ package checksum passed"
+      - name: Inspect official client UI using only synthetic configurations
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/happ-probe"
+          cat > probe.sh <<'SH'
+          set -euo pipefail
+          ROOT="$PWD"
+          mkdir -p "$ROOT/home"
+          export HOME="$ROOT/home"
+          export XDG_CONFIG_HOME="$HOME/config" XDG_DATA_HOME="$HOME/data" XDG_CACHE_HOME="$HOME/cache"
+          export QT_QPA_PLATFORM=xcb
+          "$ROOT/pkg/opt/happ/bin/Happ" > "$ROOT/app.log" 2>&1 &
+          app_pid=$!
+          trap 'kill "$app_pid" 2>/dev/null || true' EXIT
+          sleep 12
+          if ! kill -0 "$app_pid" 2>/dev/null; then
+            echo "Happ exited: startup failed"
+            tail -n 12 "$ROOT/app.log"
+            exit 1
+          fi
+          echo "Happ process active"
+          xdotool search --onlyvisible --name 'Happ' | head -10 || true
+          import -window root "$ROOT/initial.png"
+          tesseract "$ROOT/initial.png" stdout --psm 11 2>/dev/null || true
+          echo "Synthetic-only UI inspection complete; no live subscriptions imported"
+          SH
+          xvfb-run -a -s '-screen 0 1280x900x24' dbus-run-session -- bash probe.sh
