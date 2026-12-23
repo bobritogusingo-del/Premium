@@ -1,0 +1,134 @@
+name: Premium source preflight
+on:
+  push:
+    branches:
+      - dot/premium-preflight-20261223
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: premium-preflight
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check three sources and Gemini (read only)
+        env:
+          SOURCE_1: ${{ secrets.SOURCE_1 }}
+          SOURCE_2: ${{ secrets.SOURCE_2 }}
+          SOURCE_3: ${{ secrets.SOURCE_3 }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        shell: bash
+        run: |
+          set -eu
+          python3 - <<'PY'
+          import os, json, base64, re, urllib.request, urllib.error, urllib.parse, sys
+          LIMIT = 16 * 1024 * 1024
+          class SafeRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  if urllib.parse.urlsplit(newurl).scheme != "https":
+                      raise ValueError("unsafe redirect")
+                  return super().redirect_request(req, fp, code, msg, headers, newurl)
+          opener = urllib.request.build_opener(SafeRedirect())
+          def req(url, headers=None, data=None, redirect=True):
+              p = urllib.parse.urlsplit(url)
+              if p.scheme != "https" or not p.hostname:
+                  raise ValueError("invalid HTTPS endpoint")
+              r = urllib.request.Request(url, data=data, headers=headers or {})
+              if not redirect:
+                  class NoRedirect(urllib.request.HTTPRedirectHandler):
+                      def redirect_request(self, *args, **kwargs):
+                          return None
+                  client = urllib.request.build_opener(NoRedirect())
+              else:
+                  client = opener
+              with client.open(r, timeout=25) as f:
+                  b = f.read(LIMIT+1)
+                  if len(b)>LIMIT: raise ValueError("too large")
+                  return b
+          
+          def identify(b, allow_b64=True):
+              s=b.decode("utf-8-sig").strip()
+              if not s: raise ValueError("empty")
+              try:
+                  x=json.loads(s)
+              except ValueError:
+                  x=None
+              if isinstance(x,list):
+                  if not x: raise ValueError("empty list")
+                  if all(isinstance(p,dict) and isinstance(p.get("outbounds"),list) for p in x):
+                      return "JSON profiles",len(x)
+                  if all(isinstance(p,str) and p.startswith("vless://") for p in x):
+                      return "JSON VLESS links",len(x)
+                  return "JSON list unknown schema",len(x)
+              if isinstance(x,dict):
+                  if isinstance(x.get("outbounds"),list): return "JSON single profile",1
+                  for key in ("profiles","data","servers","configs","subscriptions"):
+                      if key in x and isinstance(x[key],(list,dict)):
+                          kind,n=identify(json.dumps(x[key]).encode(),False)
+                          return "JSON wrapper "+key+" / "+kind,n
+                  return "JSON object unknown schema",1
+              lines=[line.strip() for line in s.splitlines() if line.strip()]
+              if lines and all(line.startswith("vless://") for line in lines):
+                  return "VLESS text",len(lines)
+              if allow_b64:
+                  try:
+                      compact="".join(s.split())
+                      decoded=base64.b64decode(compact+"="*(-len(compact)%4),altchars=b"-_",validate=True)
+                      kind,n=identify(decoded,False)
+                      return "Base64 / "+kind,n
+                  except (ValueError,UnicodeError):
+                      pass
+              raise ValueError("unknown source format")
+          ok=True
+          for i in range(1,4):
+              name=f"SOURCE_{i}"
+              url=os.getenv(name,"")
+              if not url:
+                  print(name+": missing or unavailable")
+                  ok=False; continue
+              try:
+                  kind,count=identify(req(url,{"User-Agent":"Happ/1.0","Accept":"application/json,text/plain,*/*"}))
+                  print(f"{name}: reachable; {kind}; count={count}")
+                  if "unknown" in kind: ok=False
+              except urllib.error.HTTPError as e:
+                  print(f"{name}: HTTP {e.code}"); ok=False
+              except Exception as e:
+                  print(f"{name}: failed ({type(e).__name__})"); ok=False
+          
+          key=os.getenv("GEMINI_API_KEY","")
+          if not key:
+              print("GEMINI_API_KEY: missing or unavailable"); ok=False
+          else:
+              try:
+                  host="https://generativelanguage.googleapis.com/v1beta/"
+                  hdr={"x-goog-api-key":key,"Content-Type":"application/json"}
+                  candidates=[]
+                  page=""
+                  for _ in range(5):
+                      resource="models?pageSize=100"+("&pageToken="+urllib.parse.quote(page,safe="") if page else "")
+                      j=json.loads(req(host+resource,hdr,redirect=False))
+                      for m in j.get("models",[]):
+                          name=m.get("name","")
+                          if re.fullmatch(r"models/gemini-[0-9]+(?:\.[0-9]+)?-flash(?:-lite)?",name) and "generateContent" in m.get("supportedGenerationMethods",[]):
+                              candidates.append(name)
+                      page=j.get("nextPageToken","")
+                      if not page: break
+                  if not candidates: raise ValueError("no stable Flash models")
+                  candidates=sorted(set(candidates), key=lambda x: (tuple(int(n) for n in re.findall(r"\d+",x)), not x.endswith("-lite")),reverse=True)
+                  model=candidates[0]
+                  body=json.dumps({"contents":[{"parts":[{"text":"Return JSON only: {\"ok\":true}. This is a connection test."}]}],"generationConfig":{"responseMimeType":"application/json","maxOutputTokens":128}}).encode()
+                  response=json.loads(req(host+model+":generateContent",hdr,body,redirect=False))
+                  parts=response.get("candidates",[{}])[0].get("content",{}).get("parts",[])
+                  valid=any(json.loads(p["text"])=={"ok":True} for p in parts if "text" in p and not p.get("thought"))
+                  if not valid: raise ValueError("invalid synthetic response")
+                  print("GEMINI: stable "+model+"; generation and JSON response passed")
+                  print("GEMINI: one small request accepted; project quota ceiling not exposed by generateContent")
+              except urllib.error.HTTPError as e:
+                  print(f"GEMINI: HTTP {e.code}"); ok=False
+              except Exception as e:
+                  print(f"GEMINI: failed ({type(e).__name__})"); ok=False
+          sys.exit(0 if ok else 1)
+          PY
