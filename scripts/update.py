@@ -149,9 +149,13 @@ def source_snapshot(url):
     b=parse_export(get(url, headers))
     if digest(a)!=digest(b): raise Reject("unstable/incomplete snapshot")
     if any(p.get("link_only") for p in a): raise Reject("VLESS link-only export has no full technical profile")
-    ids=[profile_id(p) for p in a]
+    # A provider may return repeated byte-equivalent profiles. Collapse only
+    # identical complete canonical objects, not distinct routing or names that
+    # share the same technical identity; those remain unsafe to assign.
+    unique = list({digest(p):p for p in a}.values())
+    ids=[profile_id(p) for p in unique]
     if len(ids)!=len(set(ids)): raise Reject("duplicate source profile identity")
-    return a
+    return unique
 def clean_new(p):
     p=copy.deepcopy(p)
     if isinstance(p.get("meta"),dict):
@@ -196,7 +200,10 @@ class Gemini:
                 models=json.loads(get(root+"models?pageSize=100",headers,allow_redirect=False))
                 candidates=[m["name"] for m in models.get("models",[]) if re.fullmatch(r"models/gemini-[0-9]+(?:\.[0-9]+)?-flash(?:-lite)?",m.get("name","")) and "generateContent" in m.get("supportedGenerationMethods",[])]
                 if not candidates: raise Reject("no stable flash")
-                self.model=sorted(candidates,key=lambda x:tuple(int(n) for n in re.findall(r"\d+",x)),reverse=True)[0]
+                # The read-only synthetic test validated this stable model.
+                verified="models/gemini-3.5-flash-lite"
+                if verified not in candidates: raise Reject("no stable flash")
+                self.model=verified
             text="Classify only these prevalidated generic cues as JSON with keys country, category (whitelist or vpn), ai (boolean). Do not invent values. "+canonical(cues)
             payload={"contents":[{"parts":[{"text":text}]}],"generationConfig":{"responseMimeType":"application/json","maxOutputTokens":128}}
             out=json.loads(get(root+self.model+":generateContent",headers,canonical(payload).encode(),False))
