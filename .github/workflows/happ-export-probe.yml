@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   probe:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 8
     steps:
       - name: Prepare isolated desktop test without subscription secrets
@@ -17,13 +17,14 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update -qq
-          sudo apt-get install -y -qq xvfb xdotool xclip tesseract-ocr imagemagick dbus-x11 libxcb-cursor0
+          sudo apt-get install -y -qq xvfb xdotool xclip tesseract-ocr imagemagick dbus-x11 libxcb-cursor0 libopengl0 libgl1 libegl1 libxcb-xinerama0 libxkbcommon-x11-0 libxcb-icccm4 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-xfixes0 libxcb-randr0 libxcb-image0 libxcb-util1 libgles2
           mkdir -p "$RUNNER_TEMP/happ-probe"
           cd "$RUNNER_TEMP/happ-probe"
           curl -fLsS --retry 2 --max-time 90 -o Happ.deb https://github.com/Happ-proxy/happ-desktop/releases/download/4.8.17/Happ.linux.x64.deb
           printf '%s  %s\n' d37d5f4b5206d2fcdaa4bdb23f2d59099407259267c743c0b6a93c87b9a70b4b Happ.deb | sha256sum -c -
           dpkg-deb -x Happ.deb pkg
           echo "Official Happ package checksum passed"
+          ldd pkg/opt/happ/bin/Happ | grep "not found" || true
       - name: Inspect official client UI using only synthetic configurations
         shell: bash
         run: |
