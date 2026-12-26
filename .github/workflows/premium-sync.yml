@@ -1,0 +1,49 @@
+name: Refresh Premium servers
+on:
+  push:
+    branches: [main]
+    paths: [Sub, .github/workflows/premium-sync.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: premium-main
+  cancel-in-progress: true
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'bobritogusingo-del/Premium'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Validate Sub and notify the subscription service
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' -fsS --retry 3 --max-time 25 --max-filesize 12582912 \
+            "https://raw.githubusercontent.com/bobritogusingo-del/Premium/$GITHUB_SHA/Sub" -o "$RUNNER_TEMP/Sub"
+          node --input-type=module <<'JS'
+          import fs from "node:fs";
+          import {createHash} from "node:crypto";
+          const file = fs.readFileSync(process.env.RUNNER_TEMP + "/Sub");
+          const list = JSON.parse(file);
+          if (!Array.isArray(list) || !list.length || list.some(p =>
+              !Array.isArray(p?.outbounds) || !p.outbounds.some(o => o?.protocol === "vless") ||
+              p.outbounds.some(o => !o?.tag || !o.protocol))) throw Error("Invalid Premium/Sub");
+          const blob = createHash("sha1").update("blob " + file.length + "\0").update(file).digest("hex");
+          console.log("Validated", list.length, "profiles", blob);
+          const endpoint = "https://bananchiki.ru/hooks/premium-sub";
+          const result = await fetch(endpoint, {method:"POST", redirect:"error",
+            headers:{"content-type":"application/json"}, body:JSON.stringify({blob}),
+            signal:AbortSignal.timeout(35000)}).catch(() => null);
+          if (result?.ok && (await result.json().catch(() => null))?.blob === blob) {
+            console.log("Subscription service confirmed this version");
+          } else {
+            console.log("::warning::No confirmation from the subscription service. Check the VPS sync status.");
+          }
+          JS
+      - name: Refresh the legacy jsDelivr cache
+        run: |
+          curl --proto '=https' -fsS --max-time 20 --retry 2 \
+            'https://purge.jsdelivr.net/gh/bobritogusingo-del/Premium@main/Sub' \
+            -o "$RUNNER_TEMP/purge.json"
+          node -e 'const r=JSON.parse(require("fs").readFileSync(process.env.RUNNER_TEMP+"/purge.json")); if (!r.success) throw Error("Purge not confirmed"); console.log("Purge accepted")'
