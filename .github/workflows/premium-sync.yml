@@ -37,13 +37,31 @@ jobs:
             signal:AbortSignal.timeout(35000)}).catch(() => null);
           if (result?.ok && (await result.json().catch(() => null))?.blob === blob) {
             console.log("Subscription service confirmed this version");
+            fs.writeFileSync(process.env.RUNNER_TEMP + "/confirmed", blob);
           } else {
             console.log("::warning::No confirmation from the subscription service. Check the VPS sync status.");
           }
           JS
-      - name: Refresh the legacy jsDelivr cache
+      - name: Verify the existing jsDelivr publication
         run: |
-          curl --proto '=https' -fsS --max-time 20 --retry 2 \
-            'https://purge.jsdelivr.net/gh/bobritogusingo-del/Premium@main/Sub' \
-            -o "$RUNNER_TEMP/purge.json"
-          node -e 'const r=JSON.parse(require("fs").readFileSync(process.env.RUNNER_TEMP+"/purge.json")); if (!r.success) throw Error("Purge not confirmed"); console.log("Purge accepted")'
+          set -euo pipefail
+          matches() {
+            curl -fsS --max-time 15 --max-filesize 12582912 \
+              'https://fastly.jsdelivr.net/gh/bobritogusingo-del/Premium@main/Sub' -o "$RUNNER_TEMP/cdn" &&
+              cmp -s "$RUNNER_TEMP/Sub" "$RUNNER_TEMP/cdn"
+          }
+          # Give the existing purge-jsdelivr.yml time to finish on Sub pushes.
+          for delay in 1 5 10 20 30; do
+            sleep "$delay"
+            if matches; then
+              echo "Fastly matches the validated Sub byte for byte"
+              exit 0
+            fi
+            if [ "$delay" = 10 ]; then
+              curl --request POST -fsS --max-time 15 \
+                'https://purge.jsdelivr.net/gh/bobritogusingo-del/Premium@main/Sub' \
+                || echo "::warning::Could not refresh the legacy CDN"
+            fi
+          done
+          echo "::warning::Fastly has not confirmed this version"
+          test -f "$RUNNER_TEMP/confirmed"
