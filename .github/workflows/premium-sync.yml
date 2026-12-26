@@ -19,8 +19,12 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          curl --proto '=https' -fsS --retry 3 --max-time 25 --max-filesize 12582912 \
-            "https://raw.githubusercontent.com/bobritogusingo-del/Premium/$GITHUB_SHA/Sub" -o "$RUNNER_TEMP/Sub"
+          if ! curl --proto '=https' -fsS --max-time 15 --max-filesize 12582912 \
+            -H 'Accept: application/vnd.github.raw+json' \
+            "https://api.github.com/repos/bobritogusingo-del/Premium/contents/Sub?ref=$GITHUB_SHA" -o "$RUNNER_TEMP/Sub"; then
+            curl --proto '=https' -fsS --retry 3 --max-time 25 --max-filesize 12582912 \
+              "https://raw.githubusercontent.com/bobritogusingo-del/Premium/$GITHUB_SHA/Sub" -o "$RUNNER_TEMP/Sub"
+          fi
           node --input-type=module <<'JS'
           import fs from "node:fs";
           import {createHash} from "node:crypto";
@@ -32,15 +36,20 @@ jobs:
           const blob = createHash("sha1").update("blob " + file.length + "\0").update(file).digest("hex");
           console.log("Validated", list.length, "profiles", blob);
           const endpoint = "https://bananchiki.ru/hooks/premium-sub";
-          const result = await fetch(endpoint, {method:"POST", redirect:"error",
-            headers:{"content-type":"application/json"}, body:JSON.stringify({blob}),
-            signal:AbortSignal.timeout(35000)}).catch(() => null);
-          if (result?.ok && (await result.json().catch(() => null))?.blob === blob) {
-            console.log("Subscription service confirmed this version");
-            fs.writeFileSync(process.env.RUNNER_TEMP + "/confirmed", blob);
-          } else {
-            console.log("::warning::No confirmation from the subscription service. Check the VPS sync status.");
+          for (const delay of [0, 12000, 24000]) {
+            if (delay) await new Promise(resolve => setTimeout(resolve,delay));
+            const result = await fetch(endpoint, {method:"POST", redirect:"error",
+              headers:{"content-type":"application/json"}, body:JSON.stringify({blob}),
+              signal:AbortSignal.timeout(35000)}).catch(() => null);
+            if (result?.ok && (await result.json().catch(() => null))?.blob === blob) {
+              console.log("Subscription service confirmed this version");
+              fs.writeFileSync(process.env.RUNNER_TEMP + "/confirmed", blob);
+              break;
+            }
+            console.log("No confirmation from VPS:",result?.status ?? "network error");
           }
+          if (!fs.existsSync(process.env.RUNNER_TEMP + "/confirmed"))
+            console.log("::warning::No confirmation from the subscription service. Check the VPS sync status.");
           JS
       - name: Verify the existing jsDelivr publication
         run: |
