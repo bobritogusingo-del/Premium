@@ -13,7 +13,7 @@ jobs:
   publish:
     if: github.ref == 'refs/heads/main' && github.repository == 'bobritogusingo-del/Premium'
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 6
     steps:
       - name: Validate Sub and notify the subscription service
         shell: bash
@@ -51,17 +51,21 @@ jobs:
               cmp -s "$RUNNER_TEMP/Sub" "$RUNNER_TEMP/cdn"
           }
           # Give the existing purge-jsdelivr.yml time to finish on Sub pushes.
-          for delay in 1 5 10 20 30; do
+          for delay in 1 5 10 20 30 45; do
             sleep "$delay"
             if matches; then
               echo "Fastly matches the validated Sub byte for byte"
               exit 0
             fi
             if [ "$delay" = 10 ]; then
-              curl --request POST -fsS --max-time 15 \
+              curl --request GET -fsS --max-time 15 \
                 'https://purge.jsdelivr.net/gh/bobritogusingo-del/Premium@main/Sub' \
                 || echo "::warning::Could not refresh the legacy CDN"
             fi
           done
+          if test -f "$RUNNER_TEMP/cdn"; then
+            sha256sum "$RUNNER_TEMP/Sub" "$RUNNER_TEMP/cdn"
+            node -e 'const fs=require("fs"),dir=process.env.RUNNER_TEMP; const read=n=>JSON.parse(fs.readFileSync(dir+"/"+n));const cdn=read("cdn"); console.log("Fastly profiles",cdn.length);process.exitCode=JSON.stringify(cdn)===JSON.stringify(read("Sub"))?0:1' && exit 0
+          fi
           echo "::warning::Fastly has not confirmed this version"
           test -f "$RUNNER_TEMP/confirmed"
